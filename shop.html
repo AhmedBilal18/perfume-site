@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body data-page="shop">
   <header class="site-header" id="siteHeader">
@@ -136,31 +136,32 @@
 
   <!-- Cart drawer -->
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
-    <div class="drawer-head">
+  <aside class="drawer cart-drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+    <div class="cart-head">
       <h2>Your cart</h2>
-      <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
+      <button class="close-round" id="cartClose" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <div class="drawer-body">
+    <p class="cart-ship" id="cartShip" hidden></p>
+    <div class="drawer-body cart-body">
       <ul class="cart-list" id="cartList"></ul>
       <p class="empty" id="cartEmpty">Your cart is empty.</p>
-
-      <div id="checkout" hidden>
-        <div class="cart-total">
-          <span>Subtotal</span>
-          <strong id="cartTotal"></strong>
-        </div>
-        <p class="muted small" data-store="deliveryNote"></p>
-        <a href="checkout.html" class="btn btn-primary btn-block drawer-checkout">Checkout</a>
-        <button type="button" class="remove center drawer-clear" id="cartClear">Clear cart</button>
+    </div>
+    <div class="cart-foot" id="checkout" hidden>
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartTotal"></strong>
       </div>
+      <a href="checkout.html" class="btn btn-primary btn-block cart-checkout">Checkout</a>
+      <p class="cart-foot-note">Delivery and payment are chosen at checkout.</p>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=15"></script>
-  <script src="js/products.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/products.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>

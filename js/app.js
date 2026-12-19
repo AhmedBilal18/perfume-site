@@ -376,23 +376,32 @@
     $("#cartEmpty").hidden = cart.length > 0;
     $("#checkout").hidden = cart.length === 0;
 
+    const xIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`;
     $("#cartList").innerHTML = cart
       .map((item, idx) => {
         const { p, o, total } = lineInfo(item);
+        const name = escapeHtml(p.name);
+        const media = p.image ? `<img src="${escapeHtml(p.image)}" alt="" loading="lazy">` : bottleSvg;
         return `
         <li class="cart-item">
-          <div>
-            <p class="cart-item-name">${escapeHtml(p.name)}</p>
-            <p class="cart-item-meta">${escapeHtml(p.brand)} · ${escapeHtml(o.label)}</p>
-            <div class="qty">
-              <button data-qty="-1" data-idx="${idx}" aria-label="Decrease quantity">&minus;</button>
-              <span>${item.qty}</span>
-              <button data-qty="1" data-idx="${idx}" aria-label="Increase quantity">+</button>
+          <a class="cart-thumb" href="${productUrl(p)}" tabindex="-1" aria-hidden="true">${media}</a>
+          <div class="cart-info">
+            <div class="cart-info-top">
+              <div>
+                <p class="cart-item-name"><a href="${productUrl(p)}">${name}</a></p>
+                <p class="cart-item-meta">${escapeHtml(p.brand)}</p>
+                <p class="cart-item-meta">${escapeHtml(o.label)}</p>
+              </div>
+              <button class="remove-x" data-remove="${idx}" aria-label="Remove ${name}">${xIcon}</button>
             </div>
-          </div>
-          <div style="display:flex;flex-direction:column;justify-content:space-between">
-            <p class="cart-item-price">${money(total)}</p>
-            <button class="remove" data-remove="${idx}">Remove</button>
+            <div class="cart-info-bottom">
+              <div class="qty">
+                <button data-qty="-1" data-idx="${idx}" aria-label="Decrease quantity">&minus;</button>
+                <span>${item.qty}</span>
+                <button data-qty="1" data-idx="${idx}" aria-label="Increase quantity">+</button>
+              </div>
+              <p class="cart-item-price">${money(total)}</p>
+            </div>
           </div>
         </li>`;
       })
@@ -400,6 +409,18 @@
 
     const sum = cart.reduce((n, i) => n + lineInfo(i).total, 0);
     $("#cartTotal").textContent = money(sum);
+
+    // Free-delivery line under the title
+    const ship = $("#cartShip");
+    const freeFrom = Number(S.freeDeliveryFrom) || 0;
+    ship.hidden = cart.length === 0 || !freeFrom;
+    if (!ship.hidden) {
+      const ok = sum >= freeFrom;
+      const icon = ok
+        ? `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>`;
+      ship.innerHTML = icon + `<span>${ok ? "Your order qualifies for free delivery" : `Add ${money(freeFrom - sum)} more for free delivery`}</span>`;
+    }
   }
 
   $("#cartList").addEventListener("click", (e) => {
@@ -412,12 +433,6 @@
     } else if (r) {
       cart.splice(Number(r.dataset.remove), 1);
     } else return;
-    save();
-    renderCart();
-  });
-
-  $("#cartClear").addEventListener("click", () => {
-    cart = [];
     save();
     renderCart();
   });
