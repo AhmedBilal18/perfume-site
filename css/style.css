@@ -452,3 +452,7 @@ a.card-media { text-decoration: none; color: inherit; }
   .card-labels { top: .5rem; left: .5rem; gap: .3rem; }
   .label { font-size: .72rem; padding: .2rem .45rem; }
 }
+
+/* FAQ page */
+.faq-page { padding: 3.5rem 0 5rem; min-height: 60vh; }
+.faq-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
