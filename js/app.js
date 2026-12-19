@@ -254,10 +254,10 @@
   const shopToggle = $("#shopToggle");
   const shopSub = $("#shopSub");
   function setSub(open) {
-    shopSub.hidden = !open;
+    shopSub.classList.toggle("is-open", open);
     shopToggle.setAttribute("aria-expanded", String(open));
   }
-  shopToggle.addEventListener("click", () => setSub(shopSub.hidden));
+  shopToggle.addEventListener("click", () => setSub(!shopSub.classList.contains("is-open")));
   // On the home page, apply the filter in place instead of reloading
   shopSub.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-filter]");
@@ -272,11 +272,11 @@
 
   function setMenu(open) {
     if (!open) setSub(false);
-    menu.hidden = !open;
+    menu.classList.toggle("is-open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
-  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
   menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
 
   // ---------- Header: search ----------

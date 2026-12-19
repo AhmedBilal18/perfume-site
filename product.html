@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -34,22 +34,26 @@
         </button>
       </div>
     </div>
-    <nav class="menu" id="menu" hidden>
+    <nav class="menu" id="menu">
+      <div class="menu-clip">
       <div class="container menu-inner">
         <div class="menu-group">
           <button type="button" class="menu-toggle" id="shopToggle" aria-expanded="false" aria-controls="shopSub">
             Shop
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="submenu" id="shopSub" hidden>
+          <div class="submenu" id="shopSub">
+            <div class="submenu-clip"><div class="submenu-inner">
             <a href="index.html#shop" data-filter="all">All perfumes</a>
             <a href="index.html?filter=men#shop" data-filter="men">Men</a>
             <a href="index.html?filter=women#shop" data-filter="women">Women</a>
             <a href="index.html?filter=unisex#shop" data-filter="unisex">Unisex</a>
+            </div></div>
           </div>
         </div>
         <a href="index.html#how">How to order</a>
         <a href="index.html#faq">FAQ</a>
+      </div>
       </div>
     </nav>
   </header>
@@ -157,9 +161,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/products.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
-  <script src="js/product.js?v=4"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/products.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/product.js?v=5"></script>
 </body>
 </html>
