@@ -26,6 +26,7 @@
 
   const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
   const grid = $("#grid");
+  const onShopPage = document.body.dataset.page === "shop";
 
   let query = "";
 
@@ -137,6 +138,7 @@
     $("#empty").hidden = list.length > 0;
     $("#resultCount").textContent = plural(list.length);
     $("#filterApply").textContent = `Show ${plural(list.length)}`;
+    updateTitle();
     updateFilterUi();
   }
 
@@ -191,6 +193,20 @@
     $("#activeFilters").innerHTML = tags.length ? tags.join("") + `<button type="button" class="link-btn small" data-clear>Clear all</button>` : "";
   }
 
+  // Shop page heading follows the filters, e.g. "Men's fragrances" or "Decants"
+  function updateTitle() {
+    const t = $("#shopTitle");
+    if (!t) return;
+    const g = sel.gender.size === 1 ? [...sel.gender][0] : "";
+    const type = sel.type.size === 1 ? [...sel.type][0] : "";
+    const who = { men: "Men's", women: "Women's", unisex: "Unisex" }[g] || "";
+    let title = query.trim() ? `Results for "${query.trim()}"` : who ? `${who} fragrances` : "All perfumes";
+    if (!query.trim() && type === "decant") title = who ? `${who} decants` : "Decants";
+    if (!query.trim() && type === "bottle") title = who ? `${who} full bottles` : "Full bottles";
+    t.textContent = title;
+    document.title = `${title} | ${S.name}`;
+  }
+
   function clearFilters() {
     FACETS.forEach((f) => sel[f.key].clear());
     renderGrid();
@@ -212,14 +228,6 @@
 
   if (grid) {
   buildFilterPanel();
-  $("#heroDecants").addEventListener("click", (e) => {
-    e.preventDefault();
-    applyFilter("all");
-    sel.type.add("decant");
-    renderGrid();
-    history.replaceState(null, "", "?type=decant#shop");
-    $("#shop").scrollIntoView();
-  });
   $("#filterBody").addEventListener("change", (e) => {
     const input = e.target.closest("input[type=checkbox]");
     if (!input) return;
@@ -456,16 +464,15 @@
     shopToggle.setAttribute("aria-expanded", String(open));
   }
   shopToggle.addEventListener("click", () => setSub(!shopSub.classList.contains("is-open")));
-  // On the home page, apply the filter in place instead of reloading
+  // Already on the shop page: apply the filter in place instead of reloading
   shopSub.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-filter]");
-    if (!a || !grid) return;
+    if (!a || !onShopPage) return;
     e.preventDefault();
     applyFilter(a.dataset.filter);
-    const url = a.dataset.filter === "all" ? "#shop" : `?filter=${a.dataset.filter}#shop`;
-    history.replaceState(null, "", url);
+    history.replaceState(null, "", a.getAttribute("href"));
     setMenu(false);
-    $("#shop").scrollIntoView();
+    scrollTo(0, 0);
   });
 
   function setMenu(open) {
@@ -517,11 +524,11 @@
     if (!q) return;
     const list = searchMatches(q);
     if (list.length === 1) location.href = productUrl(list[0]);
-    else if (grid) {
+    else if (onShopPage) {
       results.hidden = true;
       searchInput.blur();
-      $("#shop").scrollIntoView();
-    } else location.href = `index.html?q=${encodeURIComponent(q)}#shop`;
+      scrollTo(0, 0);
+    } else location.href = `shop.html?q=${encodeURIComponent(q)}`;
   });
   $("#searchToggle").addEventListener("click", () => {
     const open = header.classList.toggle("search-open");
