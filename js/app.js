@@ -78,11 +78,6 @@
       renderGrid();
     })
   );
-  $("#search").addEventListener("input", (e) => {
-    query = e.target.value;
-    renderGrid();
-  });
-
   $("#grid").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -248,6 +243,95 @@
     t.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2200);
+  }
+
+  // ---------- Header: menu ----------
+  const header = $("#siteHeader");
+  const menu = $("#menu");
+  const menuBtn = $("#menuBtn");
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+
+  // ---------- Header: search ----------
+  const searchInput = $("#search");
+  const results = $("#searchResults");
+  const matches = (q) => {
+    q = q.trim().toLowerCase();
+    return q ? PRODUCTS.filter((p) => `${p.brand} ${p.name} ${p.notes}`.toLowerCase().includes(q)) : [];
+  };
+  function renderResults() {
+    const q = searchInput.value.trim();
+    if (!q) {
+      results.hidden = true;
+      return;
+    }
+    const list = matches(q);
+    results.innerHTML = list.length
+      ? list
+          .slice(0, 6)
+          .map(
+            (p) => `<a href="${productUrl(p)}"><span class="sr-brand">${escapeHtml(p.brand)}</span>${escapeHtml(p.name)}</a>`
+          )
+          .join("")
+      : `<p class="sr-empty">No perfumes found</p>`;
+    results.hidden = false;
+  }
+  function setQuery(q) {
+    if (!grid) return;
+    query = q;
+    renderGrid();
+  }
+  searchInput.addEventListener("input", () => {
+    renderResults();
+    setQuery(searchInput.value);
+  });
+  searchInput.addEventListener("focus", renderResults);
+  $("#headerSearch").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    if (!q) return;
+    const list = matches(q);
+    if (list.length === 1) location.href = productUrl(list[0]);
+    else if (grid) {
+      results.hidden = true;
+      searchInput.blur();
+      $("#shop").scrollIntoView();
+    } else location.href = `index.html?q=${encodeURIComponent(q)}#shop`;
+  });
+  $("#searchToggle").addEventListener("click", () => {
+    const open = header.classList.toggle("search-open");
+    $("#searchToggle").setAttribute("aria-expanded", String(open));
+    if (open) searchInput.focus();
+  });
+  const clearBtn = $("#clearSearch");
+  if (clearBtn)
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      results.hidden = true;
+      setQuery("");
+    });
+
+  // Close menu / results when clicking elsewhere or pressing Escape
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#headerSearch")) results.hidden = true;
+    if (!e.target.closest("#menu, #menuBtn")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    results.hidden = true;
+    setMenu(false);
+  });
+
+  // Search passed from another page: index.html?q=...
+  const initialQ = new URLSearchParams(location.search).get("q");
+  if (grid && initialQ) {
+    searchInput.value = initialQ;
+    query = initialQ;
   }
 
   // Shared helpers for other pages (e.g. product.js)
