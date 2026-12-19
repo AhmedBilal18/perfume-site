@@ -27,6 +27,8 @@
   const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
   const grid = $("#grid");
   const onShopPage = document.body.dataset.page === "shop";
+  const bestGrid = $("#bestGrid");
+  const hasFilterUi = !!$("#filterPanel");
 
   let query = "";
 
@@ -51,7 +53,10 @@
       <article class="card" data-id="${escapeHtml(p.id)}">
         <a class="card-media" href="${productUrl(p)}" aria-label="${title}: details">
           ${media}
-          ${p.soldOut ? '<span class="badge sold">Sold out</span>' : ""}
+          <span class="card-labels">
+            ${(p.labels || []).map((l) => `<span class="label">${escapeHtml(l)}</span>`).join("")}
+            ${p.soldOut ? '<span class="label label-sold">Sold out</span>' : ""}
+          </span>
         </a>
         <div class="card-body">
           <div class="card-row">
@@ -137,7 +142,7 @@
     grid.innerHTML = list.map(cardHtml).join("");
     $("#empty").hidden = list.length > 0;
     $("#resultCount").textContent = plural(list.length);
-    $("#filterApply").textContent = `Show ${plural(list.length)}`;
+    if (hasFilterUi) $("#filterApply").textContent = `Show ${plural(list.length)}`;
     updateTitle();
     updateFilterUi();
   }
@@ -166,6 +171,7 @@
   }
 
   function updateFilterUi() {
+    if (!hasFilterUi) return;
     let total = 0;
     FACETS.forEach((f) => {
       const box = document.querySelector(`.facet[data-key="${f.key}"]`);
@@ -227,6 +233,13 @@
   }
 
   if (grid) {
+  $("#sort").addEventListener("change", (e) => {
+    sort = e.target.value;
+    renderGrid();
+  });
+  }
+
+  if (grid && hasFilterUi) {
   buildFilterPanel();
   $("#filterBody").addEventListener("change", (e) => {
     const input = e.target.closest("input[type=checkbox]");
@@ -243,10 +256,6 @@
     } else if (e.target.closest("[data-clear]")) clearFilters();
   });
   $("#filterClear").addEventListener("click", clearFilters);
-  $("#sort").addEventListener("change", (e) => {
-    sort = e.target.value;
-    renderGrid();
-  });
   const filterPanel = $("#filterPanel");
   window.openFilter = () => {
     filterPanel.classList.add("is-open");
@@ -267,14 +276,24 @@
     window.closeFilter();
     $("#shop").scrollIntoView();
   });
+  }
+
+  // ---------- Bestsellers (home page) ----------
+  if (bestGrid) {
+    const best = PRODUCTS.filter((p) => (p.labels || []).includes("Bestseller"));
+    bestGrid.innerHTML = best.map(cardHtml).join("");
+    $("#bestsellers").hidden = best.length === 0;
+  }
+
+  // ---------- Quick add (bag icon on cards) ----------
   function closePops(except) {
-    grid.querySelectorAll(".size-pop").forEach((pop) => {
+    document.querySelectorAll(".size-pop").forEach((pop) => {
       if (pop === except) return;
       pop.hidden = true;
       pop.closest(".card").querySelector(".quick-add").setAttribute("aria-expanded", "false");
     });
   }
-  grid.addEventListener("click", (e) => {
+  function onCardClick(e) {
     const card = e.target.closest(".card");
     if (!card) return;
     const pop = card.querySelector(".size-pop");
@@ -292,12 +311,12 @@
       toast(`Added: ${p.name} (${p.options[i].label})`);
       closePops();
     }
-  });
+  }
+  [grid, bestGrid].forEach((g) => g && g.addEventListener("click", onCardClick));
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".quick-add, .size-pop")) closePops();
   });
   document.addEventListener("keydown", (e) => e.key === "Escape" && closePops());
-  }
 
   // ---------- Cart ----------
   let cart = load();

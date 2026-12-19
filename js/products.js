@@ -12,6 +12,8 @@
 //            use any of: Fresh, Citrus, Floral, Fruity, Woody, Amber, Gourmand, Spicy, Aromatic, Oud
 //   image    optional, e.g. "images/sauvage.jpg" (leave "" for a plain placeholder)
 //   options  sizes you sell. type is "bottle" or "decant". Remove any you don't stock.
+//   labels   optional tags on the photo, e.g. ["New"], ["Bestseller"], ["Limited Edition", "New"]
+//            products labelled "Bestseller" are shown in the Bestsellers row on the home page
 //   soldOut  true to show "Sold out" and disable ordering
 //   details  optional extra info for the perfume's own page (see Creed Aventus for the format)
 window.PRODUCTS = [
@@ -24,6 +26,7 @@ window.PRODUCTS = [
     concentration: "EDT", // EDT, EDP, Parfum or Extrait
     family: ["Fresh", "Spicy"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2015,
@@ -54,6 +57,7 @@ window.PRODUCTS = [
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Woody", "Citrus"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2014,
@@ -84,6 +88,7 @@ window.PRODUCTS = [
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Fruity", "Woody"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // Full details shown on the perfume's own page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -115,6 +120,7 @@ window.PRODUCTS = [
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Floral", "Aromatic"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["New"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2019,
@@ -145,6 +151,7 @@ window.PRODUCTS = [
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Gourmand", "Floral"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2012,
@@ -175,6 +182,7 @@ window.PRODUCTS = [
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Woody", "Oud"], // VERIFY: scent families used by the shop filter
     image: "",
+    labels: ["New"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2007,

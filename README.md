@@ -25,6 +25,14 @@ No server, database or payment setup is needed.
 
 Without a photo, the product shows a plain bottle outline.
 
+### Labels and the Bestsellers row
+
+Add `labels: ["Bestseller"]`, `labels: ["New"]` or both, for example `labels: ["Limited Edition", "New"]`, to a product in `js/products.js`. Labels appear on the product photo. Every product labelled **Bestseller** also shows in the Bestsellers row at the top of the home page. The current labels are samples.
+
+### Shop pages
+
+`shop.html` lists perfumes on their own, with sorting but no filter panel. Its links: `shop.html` (all), `shop.html?filter=men`, `?filter=women`, `?filter=unisex`, `?type=decant`. The Filter panel is on the home page.
+
 ### Adding the big photo at the top of the home page
 
 Upload a wide photo (at least 1600 px wide) to `images/`, for example `images/hero.jpg`, then set `heroImage: "images/hero.jpg"` in `js/config.js`. Without one, the top of the page shows a plain dark background.
