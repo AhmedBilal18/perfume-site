@@ -58,6 +58,13 @@
       </article>`;
   }
 
+  function applyFilter(f) {
+    if (!["all", "men", "women", "unisex"].includes(f)) f = "all";
+    filter = f;
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c.dataset.filter === f));
+    if (grid) renderGrid();
+  }
+
   function renderGrid() {
     const q = query.trim().toLowerCase();
     const list = PRODUCTS.filter(
@@ -71,12 +78,7 @@
 
   if (grid) {
   document.querySelectorAll(".chip").forEach((chip) =>
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
-      chip.classList.add("is-active");
-      filter = chip.dataset.filter;
-      renderGrid();
-    })
+    chip.addEventListener("click", () => applyFilter(chip.dataset.filter))
   );
   $("#grid").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
@@ -249,7 +251,27 @@
   const header = $("#siteHeader");
   const menu = $("#menu");
   const menuBtn = $("#menuBtn");
+  const shopToggle = $("#shopToggle");
+  const shopSub = $("#shopSub");
+  function setSub(open) {
+    shopSub.hidden = !open;
+    shopToggle.setAttribute("aria-expanded", String(open));
+  }
+  shopToggle.addEventListener("click", () => setSub(shopSub.hidden));
+  // On the home page, apply the filter in place instead of reloading
+  shopSub.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-filter]");
+    if (!a || !grid) return;
+    e.preventDefault();
+    applyFilter(a.dataset.filter);
+    const url = a.dataset.filter === "all" ? "#shop" : `?filter=${a.dataset.filter}#shop`;
+    history.replaceState(null, "", url);
+    setMenu(false);
+    $("#shop").scrollIntoView();
+  });
+
   function setMenu(open) {
+    if (!open) setSub(false);
     menu.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
@@ -328,6 +350,8 @@
   });
 
   // Search passed from another page: index.html?q=...
+  const initialFilter = new URLSearchParams(location.search).get("filter");
+  if (grid && initialFilter) applyFilter(initialFilter);
   const initialQ = new URLSearchParams(location.search).get("q");
   if (grid && initialQ) {
     searchInput.value = initialQ;
