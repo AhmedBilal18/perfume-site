@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -214,37 +214,16 @@
           <strong id="cartTotal"></strong>
         </div>
         <p class="muted small" data-store="deliveryNote"></p>
-
-        <form id="orderForm" class="order-form" novalidate>
-          <h3>Delivery details</h3>
-          <label>Full name
-            <input name="name" required autocomplete="name">
-          </label>
-          <label>Phone number
-            <input name="phone" type="tel" required autocomplete="tel" placeholder="03xx xxxxxxx">
-          </label>
-          <label>City
-            <input name="city" required autocomplete="address-level2">
-          </label>
-          <label>Address
-            <textarea name="address" rows="2" required autocomplete="street-address"></textarea>
-          </label>
-          <label>Note (optional)
-            <input name="note">
-          </label>
-          <p class="form-error" id="formError" hidden>Please fill in name, phone, city and address.</p>
-          <button type="submit" class="btn btn-primary btn-block">Send order on WhatsApp</button>
-          <p class="muted small center">WhatsApp opens with your order filled in. Just press send.</p>
-          <button type="button" class="remove center" id="cartClear">Clear cart</button>
-        </form>
+        <a href="checkout.html" class="btn btn-primary btn-block drawer-checkout">Checkout</a>
+        <button type="button" class="remove center drawer-clear" id="cartClear">Clear cart</button>
       </div>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=13"></script>
-  <script src="js/products.js?v=13"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/config.js?v=14"></script>
+  <script src="js/products.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
 </body>
 </html>

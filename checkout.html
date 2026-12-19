@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | ARDY</title>
+  <meta name="description" content="Authentic branded perfumes and decants. Order on WhatsApp, cash on delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body data-page="checkout">
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="hdr-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+      <a href="index.html" class="logo" data-store="name">ARDY</a>
+      <div class="header-right">
+        <form class="header-search" id="headerSearch" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="search" placeholder="Search..." aria-label="Search perfumes" aria-controls="searchResults">
+          <div class="search-results" id="searchResults" hidden></div>
+        </form>
+        <button class="hdr-btn search-toggle" id="searchToggle" aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button class="hdr-btn cart-btn" id="cartOpen" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu" id="menu">
+      <div class="menu-clip">
+      <div class="container menu-inner">
+        <div class="menu-group">
+          <button type="button" class="menu-toggle" id="shopToggle" aria-expanded="false" aria-controls="shopSub">
+            Shop
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="submenu" id="shopSub">
+            <div class="submenu-clip"><div class="submenu-inner">
+            <a href="shop.html" data-filter="all">All perfumes</a>
+            <a href="shop.html?filter=men" data-filter="men">For Him</a>
+            <a href="shop.html?filter=women" data-filter="women">For Her</a>
+            <a href="shop.html?filter=unisex" data-filter="unisex">Unisex</a>
+            </div></div>
+          </div>
+        </div>
+        <a href="index.html#how">How to order</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container checkout-page">
+    <a href="shop.html" class="back-link">&larr; Continue shopping</a>
+    <h1 class="checkout-title">Checkout</h1>
+
+    <div class="checkout-empty" id="coEmpty" hidden>
+      <p>Your cart is empty.</p>
+      <a href="shop.html" class="btn btn-primary">Browse perfumes</a>
+    </div>
+
+    <div class="checkout-done" id="coDone" hidden>
+      <h2>Almost done</h2>
+      <p>WhatsApp has opened with your order <strong id="coRef"></strong>. <strong>Press send in WhatsApp</strong> to place it. We'll reply to confirm availability, the delivery charge and the delivery time.</p>
+      <p class="muted small">WhatsApp didn't open? <a href="#" id="coResend" target="_blank" rel="noopener">Open it again</a></p>
+      <div class="checkout-done-actions">
+        <button type="button" class="btn btn-primary" id="coNew">Done, start a new order</button>
+        <button type="button" class="btn btn-outline" id="coBack">Edit my order</button>
+      </div>
+    </div>
+
+    <div class="checkout-grid" id="coMain">
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <fieldset>
+          <legend>Contact</legend>
+          <div class="field">
+            <label for="coName">Full name <span class="req">*</span></label>
+            <input id="coName" name="name" autocomplete="name" required>
+            <p class="field-error">Please enter your full name.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="coPhone">Phone / WhatsApp number <span class="req">*</span></label>
+              <input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required>
+              <p class="field-error">Please enter a valid phone number, e.g. 0300 1234567.</p>
+            </div>
+            <div class="field">
+              <label for="coEmail">Email <span class="opt">(optional)</span></label>
+              <input id="coEmail" name="email" type="email" autocomplete="email">
+              <p class="field-error">Please enter a valid email address.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Delivery address</legend>
+          <div class="field">
+            <label for="coAddress">Address <span class="req">*</span></label>
+            <input id="coAddress" name="address" autocomplete="address-line1" placeholder="House / flat number, street" required>
+            <p class="field-error">Please enter your address.</p>
+          </div>
+          <div class="field">
+            <label for="coArea">Area / sector <span class="opt">(optional)</span></label>
+            <input id="coArea" name="area" autocomplete="address-line2" placeholder="e.g. DHA Phase 5, G-11/2">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="coCity">City <span class="req">*</span></label>
+              <input id="coCity" name="city" autocomplete="address-level2" required>
+              <p class="field-error">Please enter your city.</p>
+            </div>
+            <div class="field">
+              <label for="coProvince">Province / region <span class="req">*</span></label>
+              <select id="coProvince" name="province" autocomplete="address-level1" required>
+                <option value="">Select</option>
+                <option>Punjab</option>
+                <option>Sindh</option>
+                <option>Khyber Pakhtunkhwa</option>
+                <option>Balochistan</option>
+                <option>Islamabad Capital Territory</option>
+                <option>Gilgit-Baltistan</option>
+                <option>Azad Jammu and Kashmir</option>
+              </select>
+              <p class="field-error">Please choose your province or region.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="coPostal">Postal code <span class="opt">(optional)</span></label>
+              <input id="coPostal" name="postal" inputmode="numeric" autocomplete="postal-code" maxlength="5">
+              <p class="field-error">Postal codes are 5 digits.</p>
+            </div>
+            <div class="field">
+              <label for="coLandmark">Nearest landmark <span class="opt">(optional)</span></label>
+              <input id="coLandmark" name="landmark" placeholder="Helps the rider find you">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Payment</legend>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="Cash on delivery" checked>
+            <span>
+              <strong>Cash on delivery</strong>
+              <span class="muted small">Pay in cash when your order arrives.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Order note <span class="opt">(optional)</span></legend>
+          <div class="field">
+            <label for="coNote" class="visually-hidden">Order note</label>
+            <textarea id="coNote" name="note" rows="3" placeholder="Gift message, preferred delivery time, or anything else we should know"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Place order on WhatsApp</button>
+        <p class="muted small center">WhatsApp opens with your full order filled in. Press send to place it.</p>
+      </form>
+
+      <aside class="checkout-summary" aria-label="Order summary">
+        <h2>Order summary</h2>
+        <ul class="co-items" id="coItems"></ul>
+        <dl class="co-totals">
+          <div><dt>Subtotal</dt><dd id="coSubtotal"></dd></div>
+          <div><dt>Delivery</dt><dd class="muted">Confirmed on WhatsApp</dd></div>
+          <div class="co-total"><dt>Total</dt><dd id="coTotal"></dd></div>
+        </dl>
+        <p class="muted small" data-store="deliveryNote"></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo" data-store="name">ARDY</a>
+        <p class="footer-pitch">Be the first to hear about new arrivals, restocks and decant drops.</p>
+        <form class="footer-signup" id="footerSignup" autocomplete="on">
+          <label for="signupNumber">Get updates on WhatsApp</label>
+          <div class="signup-field">
+            <input id="signupNumber" name="number" type="tel" inputmode="tel" placeholder="Enter your WhatsApp number" autocomplete="tel" required>
+            <button type="submit" aria-label="Join updates on WhatsApp">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="signup-error" id="signupError" hidden>Please enter a valid phone number, e.g. 0300 1234567.</p>
+        </form>
+        <div class="footer-social">
+          <a class="social-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9.2 8.4c.2-.4.5-.4.8-.4h.4c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.1.7l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.7-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.4-2.3-.6-4.4-2.7-5-5-.2-.7 0-1.4.4-1.9z" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Help">
+        <h3>Help</h3>
+        <a href="index.html#how">How to order</a>
+        <a href="faq.html">FAQ</a>
+        <a href="faq.html">Delivery &amp; payment</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Talk to Us</h3>
+        <a class="contact-line social-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/></svg>
+          <span>WhatsApp: <span data-store="whatsappDisplay"></span></span>
+        </a>
+        <a class="contact-line social-ig" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>@<span data-store="instagram"></span></span>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> <span data-store="name">ARDY</span>. Brand names belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="empty" id="cartEmpty">Your cart is empty.</p>
+
+      <div id="checkout" hidden>
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <strong id="cartTotal"></strong>
+        </div>
+        <p class="muted small" data-store="deliveryNote"></p>
+        <a href="checkout.html" class="btn btn-primary btn-block drawer-checkout">Checkout</a>
+        <button type="button" class="remove center drawer-clear" id="cartClear">Clear cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=14"></script>
+  <script src="js/products.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+  <script src="js/checkout.js?v=14"></script>
+</body>
+</html>

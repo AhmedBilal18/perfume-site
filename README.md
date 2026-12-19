@@ -47,6 +47,16 @@ The Filter panel builds its options from `js/products.js`:
 
 A new brand or scent family appears in the filter automatically once a product uses it.
 
+### Checkout
+
+The cart's **Checkout** button opens `checkout.html`. It asks for:
+- **Contact:** name, phone/WhatsApp number, and email (optional).
+- **Delivery address:** address, area, city, province, postal code and landmark.
+- **Payment:** cash on delivery.
+- **Order note:** optional.
+
+Pressing **Place order on WhatsApp** opens WhatsApp with the whole order and an order number (for example `ARDY-261219-6V4W`). The customer presses send. Nothing is stored on a server.
+
 ## Viewing it locally
 
 Open `index.html` in any browser.

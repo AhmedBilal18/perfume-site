@@ -354,6 +354,7 @@
   }
   function save() {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage unavailable */ }
+    document.dispatchEvent(new Event("cart:change"));
   }
   function lineInfo(item) {
     const p = PRODUCTS.find((x) => x.id === item.id);
@@ -442,44 +443,6 @@
   };
   overlay.addEventListener("click", closePanels);
   document.addEventListener("keydown", (e) => e.key === "Escape" && closePanels());
-
-  $("#orderForm").addEventListener("input", () => ($("#formError").hidden = true));
-
-  // Order form -> WhatsApp
-  $("#orderForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const f = e.target;
-    const data = Object.fromEntries(new FormData(f).entries());
-    const required = ["name", "phone", "city", "address"];
-    const missing = required.some((k) => !String(data[k] || "").trim());
-    $("#formError").hidden = !missing;
-    if (missing || cart.length === 0) return;
-
-    const lines = cart.map((item) => {
-      const { p, o, total } = lineInfo(item);
-      return `- ${p.brand} ${p.name} (${o.label}) x${item.qty} = ${money(total)}`;
-    });
-    const sum = cart.reduce((n, i) => n + lineInfo(i).total, 0);
-    const msg = [
-      `New order for ${S.name}`,
-      "",
-      ...lines,
-      "",
-      `Subtotal: ${money(sum)}`,
-      "Payment: Cash on delivery",
-      "",
-      `Name: ${data.name.trim()}`,
-      `Phone: ${data.phone.trim()}`,
-      `City: ${data.city.trim()}`,
-      `Address: ${data.address.trim()}`,
-      data.note && data.note.trim() ? `Note: ${data.note.trim()}` : "",
-    ]
-      .filter((l, i, arr) => !(l === "" && i === arr.length - 1))
-      .join("\n");
-
-    window.open(waLink(msg), "_blank", "noopener");
-    toast("Order opened in WhatsApp. Press send to confirm.");
-  });
 
   // ---------- Toast ----------
   let toastTimer;
@@ -606,7 +569,24 @@
   }
 
   // Shared helpers for other pages (e.g. product.js)
-  window.ARDY = { money, waLink, escapeHtml, bottleSvg, addToCart, toast, openCart };
+  // Cart access for the checkout page
+  const cartApi = {
+    items: () => cart.map((item, idx) => ({ ...item, idx, ...lineInfo(item) })),
+    subtotal: () => cart.reduce((n, i) => n + lineInfo(i).total, 0),
+    setQty(idx, qty) {
+      if (!cart[idx]) return;
+      if (qty <= 0) cart.splice(idx, 1);
+      else cart[idx].qty = qty;
+      save();
+      renderCart();
+    },
+    clear() {
+      cart = [];
+      save();
+      renderCart();
+    },
+  };
+  window.ARDY = { money, waLink, escapeHtml, bottleSvg, addToCart, toast, openCart, cart: cartApi };
 
   if (grid) renderGrid();
   renderCart();
