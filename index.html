@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDY | Authentic perfumes &amp; decants</title>
+  <meta name="description" content="Authentic branded perfumes and decants. Order on WhatsApp, cash on delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" data-store="name">ARDY</a>
+      <nav class="nav">
+        <a href="#shop">Shop</a>
+        <a href="#how">How to order</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Authentic perfumes &amp; decants</p>
+        <h1>Find your scent.<br>Try it first in a decant.</h1>
+        <p class="hero-text">Original branded perfumes, plus small decants so you can wear a fragrance for a week before you buy the full bottle.</p>
+        <a href="#shop" class="btn btn-primary">Browse perfumes</a>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="container">
+        <div class="shop-head">
+          <h2>Shop</h2>
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="men">Men</button>
+            <button class="chip" data-filter="women">Women</button>
+            <button class="chip" data-filter="unisex">Unisex</button>
+          </div>
+          <input type="search" id="search" class="search" placeholder="Search perfume or brand" aria-label="Search">
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>No perfumes match your search.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <h2>How to order</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Choose a size</h3>
+            <p>Pick a decant or a full bottle on any perfume.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>Order on WhatsApp</h3>
+            <p>Message us about one item, or add several to the cart and send the order form.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>Pay on delivery</h3>
+            <p>We confirm your order and delivery charges on WhatsApp. You pay cash when it arrives.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container narrow">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Are the perfumes authentic?</summary>
+          <p>Yes. We sell original branded perfumes only. Every decant is filled from an authentic bottle.</p>
+        </details>
+        <details>
+          <summary>What is a decant?</summary>
+          <p>A decant is a small amount of perfume (for example 5 ml or 10 ml) transferred from the original bottle into a smaller spray bottle. It is the most affordable way to try a fragrance properly.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>Cash on delivery. We confirm the total, including delivery charges, on WhatsApp before we send your order.</p>
+        </details>
+        <details>
+          <summary>How long does delivery take?</summary>
+          <p>Message us on WhatsApp with your city and we'll tell you the expected delivery time.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo" data-store="name">ARDY</p>
+        <p class="muted" data-store="tagline">Authentic perfumes &amp; decants</p>
+      </div>
+      <div class="footer-links">
+        <a id="footerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp: <span data-store="whatsappDisplay"></span></a>
+        <a id="footerInstagram" href="#" target="_blank" rel="noopener">Instagram: @<span data-store="instagram"></span></a>
+      </div>
+    </div>
+    <div class="container">
+      <p class="muted small">&copy; <span id="year"></span> <span data-store="name">ARDY</span>. Brand names belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="empty" id="cartEmpty">Your cart is empty.</p>
+
+      <div id="checkout" hidden>
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <strong id="cartTotal"></strong>
+        </div>
+        <p class="muted small" data-store="deliveryNote"></p>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <h3>Delivery details</h3>
+          <label>Full name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Phone number
+            <input name="phone" type="tel" required autocomplete="tel" placeholder="03xx xxxxxxx">
+          </label>
+          <label>City
+            <input name="city" required autocomplete="address-level2">
+          </label>
+          <label>Address
+            <textarea name="address" rows="2" required autocomplete="street-address"></textarea>
+          </label>
+          <label>Note (optional)
+            <input name="note">
+          </label>
+          <p class="form-error" id="formError" hidden>Please fill in name, phone, city and address.</p>
+          <button type="submit" class="btn btn-primary btn-block">Send order on WhatsApp</button>
+          <p class="muted small center">WhatsApp opens with your order filled in. Just press send.</p>
+          <button type="button" class="remove center" id="cartClear">Clear cart</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

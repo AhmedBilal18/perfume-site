@@ -1,0 +1,38 @@
+# ARDY: perfume website
+
+A simple static site for selling authentic perfumes and decants. Customers can:
+
+- message you about a single perfume with the **WhatsApp** button on each product, or
+- add several items to the **cart**, fill in their delivery details, and send the whole order to your WhatsApp in one message (cash on delivery).
+
+No server, database or payment setup is needed.
+
+## Editing the site
+
+| What to change | File |
+| --- | --- |
+| Brand name, WhatsApp number, Instagram, currency, delivery note | `js/config.js` |
+| Products, sizes, prices, sold-out status, photos | `js/products.js` |
+| Text on the page (hero, how to order, FAQ) | `index.html` |
+| Colours and fonts | top of `css/style.css` |
+
+**The products and prices in `js/products.js` are samples.** Replace them with your real stock and prices before sharing the site.
+
+### Adding a product photo
+
+1. Put the photo in the `images/` folder, for example `images/sauvage.jpg`. Square photos look best.
+2. In `js/products.js`, set `image: "images/sauvage.jpg"` on that product.
+
+Without a photo, the product shows a plain bottle outline.
+
+## Viewing it locally
+
+Open `index.html` in any browser.
+
+## Putting it online for free (GitHub Pages)
+
+1. On GitHub, open the repository, then **Settings → Pages**.
+2. Under "Build and deployment", choose **Deploy from a branch**, pick the branch and the `/ (root)` folder, and save.
+3. After a minute or two the site is live at `https://<your-username>.github.io/perfume-site/`.
+
+Add that link to your Instagram bio.
