@@ -19,6 +19,21 @@ window.PRODUCTS = [
     gender: "men",
     notes: "Bergamot, pepper, ambroxan",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2015,
+      description:
+        "Fresh and spicy with a clean, mineral edge. Juicy bergamot and pepper up front, settling into a smooth ambroxan and woody base. An easy everyday crowd-pleaser.",
+      pyramid: {
+        top: ["Bergamot", "Pepper"],
+        heart: ["Sichuan pepper", "Lavender", "Pink pepper", "Vetiver", "Patchouli", "Geranium", "Elemi"],
+        base: ["Ambroxan", "Cedar", "Labdanum"],
+      },
+      seasons: ["spring", "summer", "fall"],
+      time: ["day", "night"],
+      longevity: 4,
+      sillage: 3,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 2500 },
       { label: "10 ml decant", type: "decant", price: 4500 },
@@ -32,6 +47,21 @@ window.PRODUCTS = [
     gender: "men",
     notes: "Citrus, incense, cedar",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2014,
+      description:
+        "A polished woody-aromatic scent: bright citrus and mint at first, then a smooth heart of ginger and nutmeg over warm incense and sandalwood. Smart and versatile, from office to evening.",
+      pyramid: {
+        top: ["Grapefruit", "Lemon", "Mint", "Pink pepper", "Bergamot"],
+        heart: ["Ginger", "Nutmeg", "Jasmine"],
+        base: ["Incense", "Cedar", "Sandalwood", "Amber", "Patchouli"],
+      },
+      seasons: ["spring", "fall", "winter"],
+      time: ["day", "night"],
+      longevity: 4,
+      sillage: 2,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 3000 },
       { label: "10 ml decant", type: "decant", price: 5500 },
@@ -46,7 +76,7 @@ window.PRODUCTS = [
     notes: "Pineapple, birch, musk",
     image: "",
     // Full details shown on the perfume's own page.
-    // VERIFY: written from general knowledge, not yet checked against Fragrantica.
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2010,
       description:
@@ -74,6 +104,21 @@ window.PRODUCTS = [
     gender: "women",
     notes: "Lavender, orange blossom, vanilla",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2019,
+      description:
+        "A modern floral built on a contrast: crisp lavender against warm orange blossom, finished with creamy vanilla. Elegant and confident, with a soft, cosy trail.",
+      pyramid: {
+        top: ["Lavender", "Mandarin", "Black currant", "Petitgrain"],
+        heart: ["Lavender", "Orange blossom", "Jasmine"],
+        base: ["Vanilla", "Musk", "Cedar", "Ambergris"],
+      },
+      seasons: ["spring", "fall", "winter"],
+      time: ["day", "night"],
+      longevity: 4,
+      sillage: 3,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 2800 },
       { label: "10 ml decant", type: "decant", price: 5000 },
@@ -87,6 +132,21 @@ window.PRODUCTS = [
     gender: "women",
     notes: "Iris, praline, vanilla",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2012,
+      description:
+        "A sweet, joyful gourmand: fruity pear and black currant over a heart of iris, drying down to rich praline and vanilla. Warm, feminine and long-wearing.",
+      pyramid: {
+        top: ["Black currant", "Pear"],
+        heart: ["Iris", "Jasmine", "Orange blossom"],
+        base: ["Praline", "Vanilla", "Patchouli", "Tonka bean"],
+      },
+      seasons: ["fall", "winter"],
+      time: ["day", "night"],
+      longevity: 4,
+      sillage: 3,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 2500 },
       { label: "10 ml decant", type: "decant", price: 4500 },
@@ -100,6 +160,21 @@ window.PRODUCTS = [
     gender: "unisex",
     notes: "Oud, sandalwood, vetiver",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2007,
+      description:
+        "A smooth, refined take on oud: dry woods and soft spice, warmed with tonka and amber. Smoky but never harsh, it sits close and feels quietly luxurious.",
+      pyramid: {
+        top: ["Rosewood", "Cardamom", "Chinese pepper"],
+        heart: ["Oud", "Sandalwood", "Vetiver"],
+        base: ["Tonka bean", "Vanilla", "Amber"],
+      },
+      seasons: ["fall", "winter"],
+      time: ["day", "night"],
+      longevity: 3,
+      sillage: 2,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 5500 },
       { label: "10 ml decant", type: "decant", price: 10000 },
@@ -113,6 +188,21 @@ window.PRODUCTS = [
     gender: "men",
     notes: "Mint, green apple, tonka bean",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2012,
+      description:
+        "Bold and sweet: cool mint and green apple open into vanilla and tonka over woods. Loud, youthful and made for evenings out.",
+      pyramid: {
+        top: ["Mint", "Green apple", "Lemon"],
+        heart: ["Tonka bean", "Ambroxan", "Geranium"],
+        base: ["Vanilla", "Cedar", "Vetiver", "Oakmoss"],
+      },
+      seasons: ["spring", "fall", "winter"],
+      time: ["night"],
+      longevity: 4,
+      sillage: 3,
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 1800 },
       { label: "10 ml decant", type: "decant", price: 3200 },
@@ -126,6 +216,21 @@ window.PRODUCTS = [
     gender: "unisex",
     notes: "Saffron, jasmine, amberwood",
     image: "",
+    // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2015,
+      description:
+        "An airy, glowing amber-woody scent with saffron and jasmine over a sweet, mineral amberwood. Instantly recognisable and very long lasting.",
+      pyramid: {
+        top: ["Saffron", "Jasmine"],
+        heart: ["Amberwood", "Ambergris"],
+        base: ["Fir resin", "Cedar"],
+      },
+      seasons: ["spring", "fall", "winter"],
+      time: ["day", "night"],
+      longevity: 5,
+      sillage: 3,
+    },
     soldOut: true,
     options: [
       { label: "5 ml decant", type: "decant", price: 7000 },
