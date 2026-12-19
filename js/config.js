@@ -11,6 +11,38 @@ window.STORE = {
   // Big photo at the top of the home page, e.g. "images/hero.jpg" (wide, at least 1600px).
   // Leave "" to show a plain dark background.
   heroImage: "",
-  // Shown in the cart. Leave as text; delivery is confirmed on WhatsApp.
-  deliveryNote: "Cash on delivery. Delivery charges are confirmed on WhatsApp.",
+  // Delivery charges (in PKR). Orders of freeDeliveryFrom or more get free delivery.
+  deliveryFee: 450,
+  freeDeliveryFrom: 20000,
+  // Shown in the cart.
+  deliveryNote: "Free delivery on orders of PKR 20,000 or more. PKR 450 delivery below that.",
+
+  // Payment methods shown at checkout. Remove one to hide it.
+  // FILL IN your account details. While a detail is empty, customers are told
+  // the account details will be sent on WhatsApp.
+  payments: [
+    {
+      id: "cod",
+      label: "Cash on delivery",
+      note: "Pay in cash when your order arrives.",
+    },
+    {
+      id: "jazzcash",
+      label: "JazzCash",
+      note: "Pay now from your JazzCash wallet.",
+      details: { "Account title": "", "JazzCash number": "" },
+    },
+    {
+      id: "easypaisa",
+      label: "Easypaisa",
+      note: "Pay now from your Easypaisa wallet.",
+      details: { "Account title": "", "Easypaisa number": "" },
+    },
+    {
+      id: "bank",
+      label: "Bank transfer",
+      note: "Pay now by bank transfer or online banking.",
+      details: { "Bank": "", "Account title": "", "Account number": "", "IBAN": "" },
+    },
+  ],
 };

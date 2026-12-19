@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body data-page="checkout">
   <header class="site-header" id="siteHeader">
@@ -69,7 +69,9 @@
 
     <div class="checkout-done" id="coDone" hidden>
       <h2>Almost done</h2>
-      <p>WhatsApp has opened with your order <strong id="coRef"></strong>. <strong>Press send in WhatsApp</strong> to place it. We'll reply to confirm availability, the delivery charge and the delivery time.</p>
+      <p>WhatsApp has opened with your order <strong id="coRef"></strong>. <strong>Press send in WhatsApp</strong> to place it.</p>
+      <p id="coDoneNext"></p>
+      <div class="pay-details" id="coDonePay" hidden></div>
       <p class="muted small">WhatsApp didn't open? <a href="#" id="coResend" target="_blank" rel="noopener">Open it again</a></p>
       <div class="checkout-done-actions">
         <button type="button" class="btn btn-primary" id="coNew">Done, start a new order</button>
@@ -147,13 +149,7 @@
 
         <fieldset>
           <legend>Payment</legend>
-          <label class="pay-option">
-            <input type="radio" name="payment" value="Cash on delivery" checked>
-            <span>
-              <strong>Cash on delivery</strong>
-              <span class="muted small">Pay in cash when your order arrives.</span>
-            </span>
-          </label>
+          <div class="pay-options" id="coPayments" role="radiogroup" aria-label="Payment method"></div>
         </fieldset>
 
         <fieldset>
@@ -173,10 +169,10 @@
         <ul class="co-items" id="coItems"></ul>
         <dl class="co-totals">
           <div><dt>Subtotal</dt><dd id="coSubtotal"></dd></div>
-          <div><dt>Delivery</dt><dd class="muted">Confirmed on WhatsApp</dd></div>
+          <div><dt>Delivery</dt><dd id="coDelivery"></dd></div>
           <div class="co-total"><dt>Total</dt><dd id="coTotal"></dd></div>
         </dl>
-        <p class="muted small" data-store="deliveryNote"></p>
+        <p class="co-free-hint" id="coFreeHint"></p>
       </aside>
     </div>
   </main>
@@ -254,9 +250,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=14"></script>
-  <script src="js/products.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
-  <script src="js/checkout.js?v=14"></script>
+  <script src="js/config.js?v=15"></script>
+  <script src="js/products.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
+  <script src="js/checkout.js?v=15"></script>
 </body>
 </html>

@@ -4,6 +4,42 @@
   const $ = (sel) => document.querySelector(sel);
   const form = $("#checkoutForm");
 
+  // ---------- Delivery ----------
+  const FEE = Number(S.deliveryFee) || 0;
+  const FREE_FROM = Number(S.freeDeliveryFrom) || Infinity;
+  const deliveryFor = (subtotal) => (subtotal >= FREE_FROM ? 0 : FEE);
+
+  // ---------- Payment methods (from config.js) ----------
+  const PAYMENTS = S.payments && S.payments.length ? S.payments : [{ id: "cod", label: "Cash on delivery", note: "" }];
+  const isPrepaid = (m) => !!m.details;
+  const detailsComplete = (m) => isPrepaid(m) && Object.values(m.details).every((v) => String(v).trim());
+  const currentPayment = () => PAYMENTS.find((m) => m.id === form.elements.payment.value) || PAYMENTS[0];
+
+  function payDetailsHtml(m) {
+    if (!isPrepaid(m)) return "";
+    const rows = detailsComplete(m)
+      ? `<dl>${Object.entries(m.details)
+          .map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`)
+          .join("")}</dl>`
+      : `<p>We'll send you the ${m.id === "bank" ? "bank" : escapeHtml(m.label)} account details on WhatsApp.</p>`;
+    return `${rows}<p class="muted small">After paying, send the payment screenshot in the same WhatsApp chat. We dispatch your order once the payment is confirmed.</p>`;
+  }
+
+  function renderPayments() {
+    $("#coPayments").innerHTML = PAYMENTS.map(
+      (m, i) => `
+      <label class="pay-option">
+        <input type="radio" name="payment" value="${escapeHtml(m.id)}" ${i === 0 ? "checked" : ""}>
+        <span class="pay-text">
+          <strong>${escapeHtml(m.label)}</strong>
+          ${m.note ? `<span class="muted small">${escapeHtml(m.note)}</span>` : ""}
+        </span>
+        <span class="pay-details" ${isPrepaid(m) ? "" : "hidden"}>${payDetailsHtml(m)}</span>
+      </label>`
+    ).join("");
+  }
+  renderPayments();
+
   // ---------- Order summary ----------
   function render() {
     const items = cart.items();
@@ -33,8 +69,17 @@
       </li>`
       )
       .join("");
-    $("#coSubtotal").textContent = money(cart.subtotal());
-    $("#coTotal").textContent = `${money(cart.subtotal())} + delivery`;
+    const sub = cart.subtotal();
+    const fee = deliveryFor(sub);
+    $("#coSubtotal").textContent = money(sub);
+    $("#coDelivery").textContent = fee === 0 ? "Free" : money(fee);
+    $("#coTotal").textContent = money(sub + fee);
+    $("#coFreeHint").textContent =
+      fee === 0
+        ? "You get free delivery."
+        : FREE_FROM !== Infinity
+          ? `Add ${money(FREE_FROM - sub)} more for free delivery.`
+          : "";
   }
 
   $("#coItems").addEventListener("click", (e) => {
@@ -100,6 +145,11 @@
     if (!items.length) return render();
 
     const v = (name) => form.elements[name].value.trim();
+    const pay = currentPayment();
+    const sub = cart.subtotal();
+    const fee = deliveryFor(sub);
+    let payLine = `Payment: ${pay.label}`;
+    if (isPrepaid(pay)) payLine += detailsComplete(pay) ? " (I'll send the payment screenshot here)" : " (please send me the account details)";
     const ref = orderRef();
     const address = [v("address"), v("area"), v("city"), v("province"), v("postal")].filter(Boolean).join(", ");
     const msg = [
@@ -107,9 +157,10 @@
       "",
       ...items.map((it) => `- ${it.p.brand} ${it.p.name} (${it.o.label}) x${it.qty} = ${money(it.total)}`),
       "",
-      `Subtotal: ${money(cart.subtotal())}`,
-      "Delivery: to be confirmed",
-      `Payment: ${form.elements.payment.value}`,
+      `Subtotal: ${money(sub)}`,
+      `Delivery: ${fee === 0 ? "Free" : money(fee)}`,
+      `Total: ${money(sub + fee)}`,
+      payLine,
       "",
       `Name: ${v("name")}`,
       `Phone: ${v("phone")}`,
@@ -124,6 +175,11 @@
     const link = waLink(msg);
     window.open(link, "_blank", "noopener");
     $("#coRef").textContent = ref;
+    $("#coDoneNext").textContent = isPrepaid(pay)
+      ? `Then pay ${money(sub + fee)} by ${pay.id === "bank" ? "bank transfer" : pay.label}:`
+      : `We'll reply to confirm availability and the delivery time. You pay ${money(sub + fee)} in cash when your order arrives.`;
+    $("#coDonePay").innerHTML = payDetailsHtml(pay);
+    $("#coDonePay").hidden = !isPrepaid(pay);
     $("#coResend").href = link;
     $("#coMain").hidden = true;
     $("#coDone").hidden = false;

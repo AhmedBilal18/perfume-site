@@ -3,15 +3,15 @@
 A simple static site for selling authentic perfumes and decants. Customers can:
 
 - message you about a single perfume with the **WhatsApp** button on each product, or
-- add several items to the **cart**, fill in their delivery details, and send the whole order to your WhatsApp in one message (cash on delivery).
+- add several items to the **cart**, fill in their delivery details, and send the whole order to your WhatsApp in one message. They can pay cash on delivery, or by JazzCash, Easypaisa or bank transfer.
 
-No server, database or payment setup is needed.
+No server, database or payment gateway is needed. Prepaid orders are confirmed by the payment screenshot the customer sends on WhatsApp.
 
 ## Editing the site
 
 | What to change | File |
 | --- | --- |
-| Brand name, WhatsApp number, Instagram, currency, delivery note, **hero photo** | `js/config.js` |
+| Brand name, WhatsApp number, Instagram, currency, **delivery fee**, **payment account details**, **hero photo** | `js/config.js` |
 | Products, sizes, prices, sold-out status, photos | `js/products.js` |
 | Text on the page (hero, how to order, FAQ) | `index.html` |
 | Colours and fonts | top of `css/style.css` |
@@ -52,10 +52,17 @@ A new brand or scent family appears in the filter automatically once a product u
 The cart's **Checkout** button opens `checkout.html`. It asks for:
 - **Contact:** name, phone/WhatsApp number, and email (optional).
 - **Delivery address:** address, area, city, province, postal code and landmark.
-- **Payment:** cash on delivery.
+- **Payment:** cash on delivery, JazzCash, Easypaisa or bank transfer.
 - **Order note:** optional.
 
 Pressing **Place order on WhatsApp** opens WhatsApp with the whole order and an order number (for example `ARDY-261219-6V4W`). The customer presses send. Nothing is stored on a server.
+
+### Payments and delivery
+
+All of these are in `js/config.js`:
+- `deliveryFee` (450) is charged on orders below `freeDeliveryFrom` (20,000). Orders of 20,000 or more get free delivery. The checkout shows the fee, the total, and how much more is needed for free delivery.
+- `payments` lists the payment methods. **Fill in your JazzCash, Easypaisa and bank account details** there. Until a method's details are filled in, the checkout tells the customer you will send the details on WhatsApp. Once they are filled in, the details are shown at checkout and on the order screen.
+- To remove a method, delete its entry from `payments`.
 
 ## Viewing it locally
 

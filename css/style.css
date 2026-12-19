@@ -521,3 +521,19 @@ a.card-media { text-decoration: none; color: inherit; }
   .field-row { flex-direction: column; gap: 0; }
   .checkout-done { padding: 1.5rem; }
 }
+
+/* Payment options */
+.pay-options { display: flex; flex-direction: column; gap: .6rem; }
+.pay-option { flex-wrap: wrap; border-color: var(--line); }
+.pay-option:has(input:checked) { border-color: var(--text); }
+.pay-text { display: flex; flex-direction: column; gap: .15rem; flex: 1; }
+.pay-option .pay-details { flex-basis: 100%; margin-left: 1.8rem; }
+.pay-option:not(:has(input:checked)) .pay-details { display: none; }
+.pay-details { font-size: .95rem; }
+.pay-details dl { margin: .25rem 0 .5rem; background: var(--bg); border-radius: 6px; padding: .6rem .8rem; }
+.pay-details dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; }
+.pay-details dt { color: var(--muted); }
+.pay-details dd { margin: 0; font-weight: 500; text-align: right; word-break: break-all; }
+.pay-details p { margin: .25rem 0; }
+.checkout-done .pay-details { margin-top: .5rem; }
+.co-free-hint { margin: .75rem 0 0; font-size: .9rem; color: var(--accent); }
