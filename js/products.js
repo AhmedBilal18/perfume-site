@@ -10,6 +10,7 @@
 //   image    optional, e.g. "images/sauvage.jpg" (leave "" for a plain placeholder)
 //   options  sizes you sell. type is "bottle" or "decant". Remove any you don't stock.
 //   soldOut  true to show "Sold out" and disable ordering
+//   details  optional extra info for the perfume's own page (see Creed Aventus for the format)
 window.PRODUCTS = [
   {
     id: "dior-sauvage",
@@ -44,6 +45,22 @@ window.PRODUCTS = [
     gender: "men",
     notes: "Pineapple, birch, musk",
     image: "",
+    // Full details shown on the perfume's own page.
+    // VERIFY: written from general knowledge, not yet checked against Fragrantica.
+    details: {
+      year: 2010,
+      description:
+        "A bright, confident scent that opens with juicy pineapple and citrus, then settles into smoky birch and a warm, musky base. Fresh enough for daytime, distinctive enough to be remembered.",
+      pyramid: {
+        top: ["Pineapple", "Bergamot", "Black currant", "Apple"],
+        heart: ["Birch", "Patchouli", "Jasmine", "Rose"],
+        base: ["Musk", "Oakmoss", "Ambergris", "Vanilla"],
+      },
+      seasons: ["spring", "summer", "fall"], // any of: spring, summer, fall, winter
+      time: ["day"], // any of: day, night
+      longevity: 4, // 1 very weak · 2 weak · 3 moderate · 4 long lasting · 5 eternal
+      sillage: 3, // 1 intimate · 2 moderate · 3 strong · 4 enormous
+    },
     options: [
       { label: "5 ml decant", type: "decant", price: 6000 },
       { label: "10 ml decant", type: "decant", price: 11000 },

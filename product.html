@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDY | Authentic perfumes &amp; decants</title>
+  <meta name="description" content="Authentic branded perfumes and decants. Order on WhatsApp, cash on delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" data-store="name">ARDY</a>
+      <nav class="nav">
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#how">How to order</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container product-page" id="productPage">
+    <a href="index.html#shop" class="back-link">&larr; Back to shop</a>
+
+    <div class="product-top">
+      <div class="product-media" id="pMedia"></div>
+      <div class="product-info">
+        <p class="card-brand" id="pBrand"></p>
+        <h1 class="product-name" id="pName"></h1>
+        <p class="product-meta muted" id="pMeta"></p>
+        <p class="product-desc" id="pDesc"></p>
+        <label class="field-label" for="pSize">Size</label>
+        <select id="pSize" class="product-select"></select>
+        <p class="product-price" id="pPrice"></p>
+        <div class="product-actions">
+          <button class="btn btn-outline" id="pAdd">Add to cart</button>
+          <button class="btn btn-primary" id="pWa">Order on WhatsApp</button>
+        </div>
+        <p class="badge-inline" id="pSold" hidden>Sold out</p>
+      </div>
+    </div>
+
+    <div class="product-details" id="pDetails" hidden>
+      <section class="detail-block">
+        <h2>Notes</h2>
+        <dl class="pyramid" id="pPyramid"></dl>
+      </section>
+      <section class="detail-block">
+        <h2>Best worn</h2>
+        <div class="tag-row" id="pSeasons"></div>
+        <div class="tag-row" id="pTime"></div>
+      </section>
+      <section class="detail-block">
+        <h2>Performance</h2>
+        <div class="meter-list" id="pPerf"></div>
+        <p class="muted small" id="pPerfNote"></p>
+      </section>
+    </div>
+
+    <p class="empty" id="pNotFound" hidden>We couldn't find this perfume. <a href="index.html#shop">Back to shop</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo" data-store="name">ARDY</p>
+        <p class="muted" data-store="tagline">Authentic perfumes &amp; decants</p>
+      </div>
+      <div class="footer-links">
+        <a id="footerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp: <span data-store="whatsappDisplay"></span></a>
+        <a id="footerInstagram" href="#" target="_blank" rel="noopener">Instagram: @<span data-store="instagram"></span></a>
+      </div>
+    </div>
+    <div class="container">
+      <p class="muted small">&copy; <span id="year"></span> <span data-store="name">ARDY</span>. Brand names belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="empty" id="cartEmpty">Your cart is empty.</p>
+
+      <div id="checkout" hidden>
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <strong id="cartTotal"></strong>
+        </div>
+        <p class="muted small" data-store="deliveryNote"></p>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <h3>Delivery details</h3>
+          <label>Full name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Phone number
+            <input name="phone" type="tel" required autocomplete="tel" placeholder="03xx xxxxxxx">
+          </label>
+          <label>City
+            <input name="city" required autocomplete="address-level2">
+          </label>
+          <label>Address
+            <textarea name="address" rows="2" required autocomplete="street-address"></textarea>
+          </label>
+          <label>Note (optional)
+            <input name="note">
+          </label>
+          <p class="form-error" id="formError" hidden>Please fill in name, phone, city and address.</p>
+          <button type="submit" class="btn btn-primary btn-block">Send order on WhatsApp</button>
+          <p class="muted small center">WhatsApp opens with your order filled in. Just press send.</p>
+          <button type="button" class="remove center" id="cartClear">Clear cart</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

@@ -24,6 +24,9 @@
     <rect x="24" y="4" width="12" height="10" rx="1"/><rect x="20" y="14" width="20" height="8" rx="1"/>
     <rect x="8" y="22" width="44" height="72" rx="8"/><line x1="16" y1="62" x2="44" y2="62"/></svg>`;
 
+  const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
+  const grid = $("#grid");
+
   let filter = "all";
   let query = "";
 
@@ -37,14 +40,14 @@
     const dis = p.soldOut ? "disabled" : "";
     return `
       <article class="card" data-id="${escapeHtml(p.id)}">
-        <div class="card-media">
+        <a class="card-media" href="${productUrl(p)}" aria-label="${escapeHtml(p.brand + " " + p.name)}: details">
           ${media}
           <span class="badge">${escapeHtml(p.gender)}</span>
           ${p.soldOut ? '<span class="badge sold">Sold out</span>' : ""}
-        </div>
+        </a>
         <div class="card-body">
           <p class="card-brand">${escapeHtml(p.brand)}</p>
-          <h3 class="card-name">${escapeHtml(p.name)}</h3>
+          <h3 class="card-name"><a href="${productUrl(p)}">${escapeHtml(p.name)}</a></h3>
           <p class="card-notes">${escapeHtml(p.notes)}</p>
           <select aria-label="Size" ${dis}>${options}</select>
           <div class="card-actions">
@@ -66,6 +69,7 @@
     $("#empty").hidden = list.length > 0;
   }
 
+  if (grid) {
   document.querySelectorAll(".chip").forEach((chip) =>
     chip.addEventListener("click", () => {
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
@@ -94,6 +98,7 @@
       window.open(waLink(msg), "_blank", "noopener");
     }
   });
+  }
 
   // ---------- Cart ----------
   let cart = load();
@@ -245,6 +250,9 @@
     toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2200);
   }
 
-  renderGrid();
+  // Shared helpers for other pages (e.g. product.js)
+  window.ARDY = { money, waLink, escapeHtml, bottleSvg, addToCart, toast, openCart };
+
+  if (grid) renderGrid();
   renderCart();
 })();
