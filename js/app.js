@@ -15,8 +15,18 @@
     if (v) el.textContent = v;
   });
   document.title = `${S.name} | ${S.tagline}`;
-  $("#footerWhatsapp").href = `https://wa.me/${S.whatsapp}`;
-  $("#footerInstagram").href = `https://instagram.com/${S.instagram}`;
+  document.querySelectorAll(".social-wa").forEach((a) => (a.href = `https://wa.me/${S.whatsapp}`));
+  document.querySelectorAll(".social-ig").forEach((a) => (a.href = `https://instagram.com/${S.instagram}`));
+  // Footer sign-up: no email system, so it opens a WhatsApp message asking to join the updates list
+  const signup = $("#footerSignup");
+  if (signup)
+    signup.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = signup.name.value.trim();
+      if (!name) return signup.name.focus();
+      const msg = `Hi ${S.name}, I'd like to get updates on new arrivals, restocks and decant drops.\nName: ${name}`;
+      window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
   $("#year").textContent = new Date().getFullYear();
 
   // ---------- Products ----------
