@@ -30,30 +30,43 @@
   let filter = "all";
   let query = "";
 
+  // "pineapple, birch, musk" -> "Pineapple, Birch & Musk"
+  const niceNotes = (txt) => {
+    const parts = String(txt).split(",").map((x) => x.trim()).filter(Boolean)
+      .map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+    return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} & ${parts[parts.length - 1]}` : parts.join("");
+  };
+  const bagPlus = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4.5 8h13l-.6 6.5"/><path d="M15 20H5.6L4.5 8"/><path d="M8 8V6a3 3 0 0 1 6 0v2"/><path d="M19 16v6M16 19h6"/></svg>`;
+
   function cardHtml(p) {
-    const media = p.image
-      ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.brand + " " + p.name)}" loading="lazy">`
-      : bottleSvg;
-    const options = p.options
-      .map((o, i) => `<option value="${i}">${escapeHtml(o.label)} · ${money(o.price)}</option>`)
+    const title = escapeHtml(p.brand + " " + p.name);
+    const media = p.image ? `<img src="${escapeHtml(p.image)}" alt="${title}" loading="lazy">` : bottleSvg;
+    const from = Math.min(...p.options.map((o) => o.price));
+    const n = p.options.length;
+    const sizes = p.options
+      .map((o, i) => `<button type="button" data-opt="${i}"><span>${escapeHtml(o.label)}</span><span>${money(o.price)}</span></button>`)
       .join("");
-    const dis = p.soldOut ? "disabled" : "";
     return `
       <article class="card" data-id="${escapeHtml(p.id)}">
-        <a class="card-media" href="${productUrl(p)}" aria-label="${escapeHtml(p.brand + " " + p.name)}: details">
+        <a class="card-media" href="${productUrl(p)}" aria-label="${title}: details">
           ${media}
-          <span class="badge">${escapeHtml(p.gender)}</span>
           ${p.soldOut ? '<span class="badge sold">Sold out</span>' : ""}
         </a>
         <div class="card-body">
-          <p class="card-brand">${escapeHtml(p.brand)}</p>
-          <h3 class="card-name"><a href="${productUrl(p)}">${escapeHtml(p.name)}</a></h3>
-          <p class="card-notes">${escapeHtml(p.notes)}</p>
-          <select aria-label="Size" ${dis}>${options}</select>
-          <div class="card-actions">
-            <button class="btn btn-outline" data-action="add" ${dis}>Add to cart</button>
-            <button class="btn btn-primary" data-action="wa" ${dis}>WhatsApp</button>
+          <div class="card-row">
+            <div>
+              <p class="card-brand">${escapeHtml(p.brand)}</p>
+              <h3 class="card-name"><a href="${productUrl(p)}">${escapeHtml(p.name)}</a></h3>
+            </div>
+            <button type="button" class="quick-add" aria-label="Add ${title} to cart" aria-expanded="false" ${p.soldOut ? "disabled" : ""}>${bagPlus}</button>
           </div>
+          <p class="card-notes">${escapeHtml(niceNotes(p.notes))}</p>
+          <div class="card-row card-foot">
+            <span class="card-price">${p.soldOut ? "Sold out" : `From ${money(from)}`}</span>
+            <span class="card-sizes">${n} ${n === 1 ? "size" : "sizes"}</span>
+          </div>
+          <div class="size-pop" role="group" aria-label="Choose a size" hidden>${sizes}</div>
         </div>
       </article>`;
   }
@@ -80,21 +93,36 @@
   document.querySelectorAll(".chip").forEach((chip) =>
     chip.addEventListener("click", () => applyFilter(chip.dataset.filter))
   );
-  $("#grid").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-action]");
-    if (!btn) return;
-    const card = btn.closest(".card");
-    const p = PRODUCTS.find((x) => x.id === card.dataset.id);
-    const optIndex = Number(card.querySelector("select").value);
-    const opt = p.options[optIndex];
-    if (btn.dataset.action === "add") {
-      addToCart(p, optIndex);
-      toast(`Added: ${p.name} (${opt.label})`);
-    } else {
-      const msg = `Hi ${S.name}, I'd like to order:\n${p.brand} ${p.name} (${opt.label}) - ${money(opt.price)}\n\nIs it available?`;
-      window.open(waLink(msg), "_blank", "noopener");
+  function closePops(except) {
+    grid.querySelectorAll(".size-pop").forEach((pop) => {
+      if (pop === except) return;
+      pop.hidden = true;
+      pop.closest(".card").querySelector(".quick-add").setAttribute("aria-expanded", "false");
+    });
+  }
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const pop = card.querySelector(".size-pop");
+    const bag = e.target.closest(".quick-add");
+    const size = e.target.closest("[data-opt]");
+    if (bag) {
+      closePops(pop);
+      pop.hidden = !pop.hidden;
+      bag.setAttribute("aria-expanded", String(!pop.hidden));
+      if (!pop.hidden) pop.querySelector("button").focus();
+    } else if (size) {
+      const p = PRODUCTS.find((x) => x.id === card.dataset.id);
+      const i = Number(size.dataset.opt);
+      addToCart(p, i);
+      toast(`Added: ${p.name} (${p.options[i].label})`);
+      closePops();
     }
   });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".quick-add, .size-pop")) closePops();
+  });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closePops());
   }
 
   // ---------- Cart ----------
