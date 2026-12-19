@@ -19,12 +19,17 @@
   document.querySelectorAll(".social-ig").forEach((a) => (a.href = `https://instagram.com/${S.instagram}`));
   // Footer sign-up: no email system, so it opens a WhatsApp message asking to join the updates list
   const signup = $("#footerSignup");
+  if (signup) signup.number.addEventListener("input", () => ($("#signupError").hidden = true));
   if (signup)
     signup.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = signup.name.value.trim();
-      if (!name) return signup.name.focus();
-      const msg = `Hi ${S.name}, I'd like to get updates on new arrivals, restocks and decant drops.\nName: ${name}`;
+      const input = signup.number;
+      const number = input.value.trim();
+      const digits = number.replace(/\D/g, "");
+      const ok = digits.length >= 10 && digits.length <= 15;
+      $("#signupError").hidden = ok;
+      if (!ok) return input.focus();
+      const msg = `Hi ${S.name}, please add me to your updates list for new arrivals, restocks and decant drops.\nMy WhatsApp number: ${number}`;
       window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
   $("#year").textContent = new Date().getFullYear();
@@ -88,6 +93,7 @@
 
   // ---------- Filters & sort ----------
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const GENDER_LABEL = { men: "For Him", women: "For Her", unisex: "Unisex" };
   const num = (n) => Number(n).toLocaleString("en-PK");
   const PRICE_RANGES = [
     { id: "u3", label: `Under ${S.currency} ${num(3000)}`, min: 0, max: 2999 },
@@ -103,7 +109,7 @@
   const det = (p, k) => (p.details && p.details[k]) || [];
   // option: true = checked per size (a perfume matches if one of its sizes fits both Size and Price)
   const FACETS = [
-    { key: "gender", label: "Gender", get: (p) => [p.gender], fmt: cap, order: ["men", "women", "unisex"] },
+    { key: "gender", label: "Gender", get: (p) => [p.gender], fmt: (v) => GENDER_LABEL[v] || cap(v), order: ["men", "women", "unisex"] },
     { key: "brand", label: "Brand", get: (p) => [p.brand] },
     { key: "family", label: "Scent family", get: (p) => p.family || [] },
     { key: "concentration", label: "Concentration", get: (p) => (p.concentration ? [p.concentration] : []), order: ["EDT", "EDP", "Parfum", "Extrait"] },
@@ -209,16 +215,19 @@
     $("#activeFilters").innerHTML = tags.length ? tags.join("") + `<button type="button" class="link-btn small" data-clear>Clear all</button>` : "";
   }
 
-  // Shop page heading follows the filters, e.g. "Men's fragrances" or "Decants"
+  // Shop page heading follows the filters, e.g. "For Him" or "Decants for her"
   function updateTitle() {
     const t = $("#shopTitle");
     if (!t) return;
     const g = sel.gender.size === 1 ? [...sel.gender][0] : "";
     const type = sel.type.size === 1 ? [...sel.type][0] : "";
-    const who = { men: "Men's", women: "Women's", unisex: "Unisex" }[g] || "";
-    let title = query.trim() ? `Results for "${query.trim()}"` : who ? `${who} fragrances` : "All perfumes";
-    if (!query.trim() && type === "decant") title = who ? `${who} decants` : "Decants";
-    if (!query.trim() && type === "bottle") title = who ? `${who} full bottles` : "Full bottles";
+    const titles = {
+      "": { "": "All perfumes", decant: "Decants", bottle: "Full bottles" },
+      men: { "": "For Him", decant: "Decants for him", bottle: "Full bottles for him" },
+      women: { "": "For Her", decant: "Decants for her", bottle: "Full bottles for her" },
+      unisex: { "": "Unisex fragrances", decant: "Unisex decants", bottle: "Unisex full bottles" },
+    };
+    const title = query.trim() ? `Results for "${query.trim()}"` : (titles[g] || titles[""])[type] || "All perfumes";
     t.textContent = title;
     document.title = `${title} | ${S.name}`;
   }

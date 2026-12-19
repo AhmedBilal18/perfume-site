@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -45,8 +45,8 @@
           <div class="submenu" id="shopSub">
             <div class="submenu-clip"><div class="submenu-inner">
             <a href="shop.html" data-filter="all">All perfumes</a>
-            <a href="shop.html?filter=men" data-filter="men">Men</a>
-            <a href="shop.html?filter=women" data-filter="women">Women</a>
+            <a href="shop.html?filter=men" data-filter="men">For Him</a>
+            <a href="shop.html?filter=women" data-filter="women">For Her</a>
             <a href="shop.html?filter=unisex" data-filter="unisex">Unisex</a>
             </div></div>
           </div>
@@ -142,13 +142,14 @@
         <a href="index.html" class="logo footer-logo" data-store="name">ARDY</a>
         <p class="footer-pitch">Be the first to hear about new arrivals, restocks and decant drops.</p>
         <form class="footer-signup" id="footerSignup" autocomplete="on">
-          <label for="signupName">Get updates on WhatsApp</label>
+          <label for="signupNumber">Get updates on WhatsApp</label>
           <div class="signup-field">
-            <input id="signupName" name="name" placeholder="Enter your name" autocomplete="name" required>
+            <input id="signupNumber" name="number" type="tel" inputmode="tel" placeholder="Enter your WhatsApp number" autocomplete="tel" required>
             <button type="submit" aria-label="Join updates on WhatsApp">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
+          <p class="signup-error" id="signupError" hidden>Please enter a valid phone number, e.g. 0300 1234567.</p>
         </form>
         <div class="footer-social">
           <a class="social-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram">
@@ -242,8 +243,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=12"></script>
-  <script src="js/products.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/config.js?v=13"></script>
+  <script src="js/products.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

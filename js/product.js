@@ -27,7 +27,7 @@
     : bottleSvg;
   $("#pBrand").textContent = p.brand;
   $("#pName").textContent = p.name;
-  $("#pMeta").textContent = [cap(p.gender), d.year ? `Launched ${d.year}` : ""].filter(Boolean).join(" · ");
+  $("#pMeta").textContent = [{ men: "For Him", women: "For Her", unisex: "Unisex" }[p.gender] || cap(p.gender), d.year ? `Launched ${d.year}` : ""].filter(Boolean).join(" · ");
   $("#pDesc").textContent = d.description || p.notes;
 
   const select = $("#pSize");

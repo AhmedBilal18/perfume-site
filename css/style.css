@@ -456,3 +456,4 @@ a.card-media { text-decoration: none; color: inherit; }
 /* FAQ page */
 .faq-page { padding: 3.5rem 0 5rem; min-height: 60vh; }
 .faq-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
+.signup-error { color: #f0b9a8; font-size: .85rem; margin: .5rem 0 0; }
