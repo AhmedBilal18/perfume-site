@@ -7,6 +7,9 @@
 //   brand    house / brand
 //   gender   "men", "women" or "unisex"
 //   notes    a few key notes, shown on the card
+//   concentration  EDT, EDP, Parfum or Extrait (used by the filter)
+//   family   scent families for the filter, e.g. ["Woody", "Fresh"]
+//            use any of: Fresh, Citrus, Floral, Fruity, Woody, Amber, Gourmand, Spicy, Aromatic, Oud
 //   image    optional, e.g. "images/sauvage.jpg" (leave "" for a plain placeholder)
 //   options  sizes you sell. type is "bottle" or "decant". Remove any you don't stock.
 //   soldOut  true to show "Sold out" and disable ordering
@@ -18,6 +21,8 @@ window.PRODUCTS = [
     brand: "Dior",
     gender: "men",
     notes: "Bergamot, pepper, ambroxan",
+    concentration: "EDT", // EDT, EDP, Parfum or Extrait
+    family: ["Fresh", "Spicy"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -46,6 +51,8 @@ window.PRODUCTS = [
     brand: "Chanel",
     gender: "men",
     notes: "Citrus, incense, cedar",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Woody", "Citrus"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -74,6 +81,8 @@ window.PRODUCTS = [
     brand: "Creed",
     gender: "men",
     notes: "Pineapple, birch, musk",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Fruity", "Woody"], // VERIFY: scent families used by the shop filter
     image: "",
     // Full details shown on the perfume's own page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
@@ -103,6 +112,8 @@ window.PRODUCTS = [
     brand: "Yves Saint Laurent",
     gender: "women",
     notes: "Lavender, orange blossom, vanilla",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Floral", "Aromatic"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -131,6 +142,8 @@ window.PRODUCTS = [
     brand: "Lancôme",
     gender: "women",
     notes: "Iris, praline, vanilla",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Gourmand", "Floral"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -159,6 +172,8 @@ window.PRODUCTS = [
     brand: "Tom Ford",
     gender: "unisex",
     notes: "Oud, sandalwood, vetiver",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Woody", "Oud"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -187,6 +202,8 @@ window.PRODUCTS = [
     brand: "Versace",
     gender: "men",
     notes: "Mint, green apple, tonka bean",
+    concentration: "EDT", // EDT, EDP, Parfum or Extrait
+    family: ["Aromatic", "Gourmand"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -215,6 +232,8 @@ window.PRODUCTS = [
     brand: "Maison Francis Kurkdjian",
     gender: "unisex",
     notes: "Saffron, jasmine, amberwood",
+    concentration: "EDP", // EDT, EDP, Parfum or Extrait
+    family: ["Amber", "Woody"], // VERIFY: scent families used by the shop filter
     image: "",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {

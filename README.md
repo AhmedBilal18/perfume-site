@@ -11,7 +11,7 @@ No server, database or payment setup is needed.
 
 | What to change | File |
 | --- | --- |
-| Brand name, WhatsApp number, Instagram, currency, delivery note | `js/config.js` |
+| Brand name, WhatsApp number, Instagram, currency, delivery note, **hero photo** | `js/config.js` |
 | Products, sizes, prices, sold-out status, photos | `js/products.js` |
 | Text on the page (hero, how to order, FAQ) | `index.html` |
 | Colours and fonts | top of `css/style.css` |
@@ -24,6 +24,20 @@ No server, database or payment setup is needed.
 2. In `js/products.js`, set `image: "images/sauvage.jpg"` on that product.
 
 Without a photo, the product shows a plain bottle outline.
+
+### Adding the big photo at the top of the home page
+
+Upload a wide photo (at least 1600 px wide) to `images/`, for example `images/hero.jpg`, then set `heroImage: "images/hero.jpg"` in `js/config.js`. Without one, the top of the page shows a plain dark background.
+
+### Shop filters
+
+The Filter panel builds its options from `js/products.js`:
+
+- **Gender, Brand, Size, Price, Availability** come from each product's normal fields.
+- **Scent family** uses `family`, and **Concentration** uses `concentration`.
+- **Season** and **Day or night** use `details.seasons` and `details.time`.
+
+A new brand or scent family appears in the filter automatically once a product uses it.
 
 ## Viewing it locally
 

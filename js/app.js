@@ -27,7 +27,6 @@
   const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
   const grid = $("#grid");
 
-  let filter = "all";
   let query = "";
 
   // "pineapple, birch, musk" -> "Pineapple, Birch & Musk"
@@ -71,28 +70,195 @@
       </article>`;
   }
 
+  // ---------- Filters & sort ----------
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const num = (n) => Number(n).toLocaleString("en-PK");
+  const PRICE_RANGES = [
+    { id: "u3", label: `Under ${S.currency} ${num(3000)}`, min: 0, max: 2999 },
+    { id: "3-7", label: `${S.currency} ${num(3000)} – ${num(7000)}`, min: 3000, max: 7000 },
+    { id: "7-15", label: `${S.currency} ${num(7001)} – ${num(15000)}`, min: 7001, max: 15000 },
+    { id: "15-50", label: `${S.currency} ${num(15001)} – ${num(50000)}`, min: 15001, max: 50000 },
+    { id: "50", label: `Over ${S.currency} ${num(50000)}`, min: 50001, max: Infinity },
+  ];
+  const inRange = (price, id) => {
+    const r = PRICE_RANGES.find((x) => x.id === id);
+    return r && price >= r.min && price <= r.max;
+  };
+  const det = (p, k) => (p.details && p.details[k]) || [];
+  // option: true = checked per size (a perfume matches if one of its sizes fits both Size and Price)
+  const FACETS = [
+    { key: "gender", label: "Gender", get: (p) => [p.gender], fmt: cap, order: ["men", "women", "unisex"] },
+    { key: "brand", label: "Brand", get: (p) => [p.brand] },
+    { key: "family", label: "Scent family", get: (p) => p.family || [] },
+    { key: "concentration", label: "Concentration", get: (p) => (p.concentration ? [p.concentration] : []), order: ["EDT", "EDP", "Parfum", "Extrait"] },
+    { key: "type", label: "Size", option: true, get: (p) => p.options.map((o) => o.type), fmt: (v) => (v === "decant" ? "Decants" : "Full bottles"), order: ["decant", "bottle"] },
+    { key: "price", label: "Price", option: true, values: PRICE_RANGES.map((r) => r.id), fmt: (v) => PRICE_RANGES.find((r) => r.id === v).label },
+    { key: "season", label: "Season", get: (p) => det(p, "seasons"), fmt: cap, order: ["spring", "summer", "fall", "winter"] },
+    { key: "time", label: "Day or night", get: (p) => det(p, "time"), fmt: cap, order: ["day", "night"] },
+    { key: "stock", label: "Availability", get: (p) => [p.soldOut ? "sold" : "in"], fmt: (v) => (v === "in" ? "In stock" : "Sold out"), order: ["in", "sold"] },
+  ];
+  FACETS.forEach((f) => {
+    if (f.values) return;
+    const all = [...new Set(PRODUCTS.flatMap(f.get))];
+    f.values = f.order ? f.order.filter((v) => all.includes(v)).concat(all.filter((v) => !f.order.includes(v))) : all.sort((a, b) => a.localeCompare(b));
+  });
+  const fmtVal = (f, v) => (f.fmt ? f.fmt(v) : v);
+
+  let sel = Object.fromEntries(FACETS.map((f) => [f.key, new Set()]));
+  let sort = "featured";
+
+  function matches(p, state = sel) {
+    const q = query.trim().toLowerCase();
+    if (q && !`${p.name} ${p.brand} ${p.notes}`.toLowerCase().includes(q)) return false;
+    for (const f of FACETS) {
+      if (f.option || !state[f.key].size) continue;
+      if (!f.get(p).some((v) => state[f.key].has(v))) return false;
+    }
+    const t = state.type, pr = state.price;
+    if (t.size || pr.size) {
+      return p.options.some((o) => (!t.size || t.has(o.type)) && (!pr.size || [...pr].some((id) => inRange(o.price, id))));
+    }
+    return true;
+  }
+  const countFor = (f, v) => PRODUCTS.filter((p) => matches(p, { ...sel, [f.key]: new Set([v]) })).length;
+  const minPrice = (p) => Math.min(...p.options.map((o) => o.price));
+  const SORTS = {
+    featured: () => 0,
+    "price-asc": (a, b) => minPrice(a) - minPrice(b),
+    "price-desc": (a, b) => minPrice(b) - minPrice(a),
+    newest: (a, b) => ((b.details && b.details.year) || 0) - ((a.details && a.details.year) || 0),
+    name: (a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`),
+  };
+  const plural = (n) => `${n} ${n === 1 ? "perfume" : "perfumes"}`;
+
+  function renderGrid() {
+    const list = PRODUCTS.filter((p) => matches(p)).sort(SORTS[sort] || SORTS.featured);
+    grid.innerHTML = list.map(cardHtml).join("");
+    $("#empty").hidden = list.length > 0;
+    $("#resultCount").textContent = plural(list.length);
+    $("#filterApply").textContent = `Show ${plural(list.length)}`;
+    updateFilterUi();
+  }
+
+  function buildFilterPanel() {
+    $("#filterBody").innerHTML = FACETS.filter((f) => f.values.length)
+      .map(
+        (f, i) => `
+        <details class="facet" data-key="${f.key}" ${i === 0 ? "open" : ""}>
+          <summary><span>${f.label}</span><span class="facet-sel"></span></summary>
+          <div class="facet-opts">
+            ${f.values
+              .map(
+                (v) => `
+              <label class="check">
+                <input type="checkbox" data-key="${f.key}" value="${escapeHtml(v)}">
+                <span class="check-label">${escapeHtml(fmtVal(f, v))}</span>
+                <span class="check-n"></span>
+              </label>`
+              )
+              .join("")}
+          </div>
+        </details>`
+      )
+      .join("");
+  }
+
+  function updateFilterUi() {
+    let total = 0;
+    FACETS.forEach((f) => {
+      const box = document.querySelector(`.facet[data-key="${f.key}"]`);
+      if (!box) return;
+      const n = sel[f.key].size;
+      total += n;
+      box.querySelector(".facet-sel").textContent = n ? n : "";
+      box.querySelectorAll("input").forEach((input) => {
+        const checked = sel[f.key].has(input.value);
+        const c = countFor(f, input.value);
+        input.checked = checked;
+        input.disabled = !checked && c === 0;
+        input.closest(".check").classList.toggle("is-empty", input.disabled);
+        input.closest(".check").querySelector(".check-n").textContent = c;
+      });
+    });
+    const badge = $("#filterCount");
+    badge.textContent = total;
+    badge.hidden = total === 0;
+    const tags = FACETS.flatMap((f) =>
+      [...sel[f.key]].map(
+        (v) => `<button type="button" class="tag-chip" data-key="${f.key}" data-v="${escapeHtml(v)}" aria-label="Remove ${escapeHtml(fmtVal(f, v))}">${escapeHtml(fmtVal(f, v))} <span aria-hidden="true">&times;</span></button>`
+      )
+    );
+    $("#activeFilters").innerHTML = tags.length ? tags.join("") + `<button type="button" class="link-btn small" data-clear>Clear all</button>` : "";
+  }
+
+  function clearFilters() {
+    FACETS.forEach((f) => sel[f.key].clear());
+    renderGrid();
+  }
+
+  // Used by the menu (Shop > Men / Women / Unisex) and ?filter= links
   function applyFilter(f) {
-    if (!["all", "men", "women", "unisex"].includes(f)) f = "all";
-    filter = f;
-    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c.dataset.filter === f));
+    FACETS.forEach((x) => sel[x.key].clear());
+    if (["men", "women", "unisex"].includes(f)) sel.gender.add(f);
     if (grid) renderGrid();
   }
 
-  function renderGrid() {
-    const q = query.trim().toLowerCase();
-    const list = PRODUCTS.filter(
-      (p) =>
-        (filter === "all" || p.gender === filter) &&
-        (!q || `${p.name} ${p.brand} ${p.notes}`.toLowerCase().includes(q))
-    );
-    $("#grid").innerHTML = list.map(cardHtml).join("");
-    $("#empty").hidden = list.length > 0;
+  // Hero photo (set in config.js)
+  const heroMedia = $("#heroMedia");
+  if (heroMedia && S.heroImage) {
+    heroMedia.innerHTML = `<img src="${escapeHtml(S.heroImage)}" alt="">`;
+    heroMedia.parentElement.classList.add("has-image");
   }
 
   if (grid) {
-  document.querySelectorAll(".chip").forEach((chip) =>
-    chip.addEventListener("click", () => applyFilter(chip.dataset.filter))
-  );
+  buildFilterPanel();
+  $("#heroDecants").addEventListener("click", (e) => {
+    e.preventDefault();
+    applyFilter("all");
+    sel.type.add("decant");
+    renderGrid();
+    history.replaceState(null, "", "?type=decant#shop");
+    $("#shop").scrollIntoView();
+  });
+  $("#filterBody").addEventListener("change", (e) => {
+    const input = e.target.closest("input[type=checkbox]");
+    if (!input) return;
+    const set = sel[input.dataset.key];
+    input.checked ? set.add(input.value) : set.delete(input.value);
+    renderGrid();
+  });
+  $("#activeFilters").addEventListener("click", (e) => {
+    const tag = e.target.closest(".tag-chip");
+    if (tag) {
+      sel[tag.dataset.key].delete(tag.dataset.v);
+      renderGrid();
+    } else if (e.target.closest("[data-clear]")) clearFilters();
+  });
+  $("#filterClear").addEventListener("click", clearFilters);
+  $("#sort").addEventListener("change", (e) => {
+    sort = e.target.value;
+    renderGrid();
+  });
+  const filterPanel = $("#filterPanel");
+  window.openFilter = () => {
+    filterPanel.classList.add("is-open");
+    filterPanel.setAttribute("aria-hidden", "false");
+    $("#overlay").hidden = false;
+    $("#filterOpen").setAttribute("aria-expanded", "true");
+  };
+  window.closeFilter = () => {
+    if (!filterPanel.classList.contains("is-open")) return;
+    filterPanel.classList.remove("is-open");
+    filterPanel.setAttribute("aria-hidden", "true");
+    $("#overlay").hidden = true;
+    $("#filterOpen").setAttribute("aria-expanded", "false");
+  };
+  $("#filterOpen").addEventListener("click", window.openFilter);
+  $("#filterClose").addEventListener("click", window.closeFilter);
+  $("#filterApply").addEventListener("click", () => {
+    window.closeFilter();
+    $("#shop").scrollIntoView();
+  });
   function closePops(except) {
     grid.querySelectorAll(".size-pop").forEach((pop) => {
       if (pop === except) return;
@@ -224,8 +390,12 @@
   }
   $("#cartOpen").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", closeCart);
-  overlay.addEventListener("click", closeCart);
-  document.addEventListener("keydown", (e) => e.key === "Escape" && closeCart());
+  const closePanels = () => {
+    closeCart();
+    if (window.closeFilter) window.closeFilter();
+  };
+  overlay.addEventListener("click", closePanels);
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closePanels());
 
   $("#orderForm").addEventListener("input", () => ($("#formError").hidden = true));
 
@@ -310,7 +480,7 @@
   // ---------- Header: search ----------
   const searchInput = $("#search");
   const results = $("#searchResults");
-  const matches = (q) => {
+  const searchMatches = (q) => {
     q = q.trim().toLowerCase();
     return q ? PRODUCTS.filter((p) => `${p.brand} ${p.name} ${p.notes}`.toLowerCase().includes(q)) : [];
   };
@@ -320,7 +490,7 @@
       results.hidden = true;
       return;
     }
-    const list = matches(q);
+    const list = searchMatches(q);
     results.innerHTML = list.length
       ? list
           .slice(0, 6)
@@ -345,7 +515,7 @@
     e.preventDefault();
     const q = searchInput.value.trim();
     if (!q) return;
-    const list = matches(q);
+    const list = searchMatches(q);
     if (list.length === 1) location.href = productUrl(list[0]);
     else if (grid) {
       results.hidden = true;
@@ -363,7 +533,8 @@
     clearBtn.addEventListener("click", () => {
       searchInput.value = "";
       results.hidden = true;
-      setQuery("");
+      query = "";
+      clearFilters();
     });
 
   // Close menu / results when clicking elsewhere or pressing Escape
@@ -378,8 +549,11 @@
   });
 
   // Search passed from another page: index.html?q=...
-  const initialFilter = new URLSearchParams(location.search).get("filter");
-  if (grid && initialFilter) applyFilter(initialFilter);
+  const params = new URLSearchParams(location.search);
+  if (grid && (params.get("filter") || params.get("type"))) {
+    applyFilter(params.get("filter"));
+    if (["decant", "bottle"].includes(params.get("type"))) sel.type.add(params.get("type"));
+  }
   const initialQ = new URLSearchParams(location.search).get("q");
   if (grid && initialQ) {
     searchInput.value = initialQ;

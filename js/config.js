@@ -8,6 +8,9 @@ window.STORE = {
   whatsapp: "923038489393",
   whatsappDisplay: "+92 303 8489393",
   instagram: "scentwizards", // without the @
+  // Big photo at the top of the home page, e.g. "images/hero.jpg" (wide, at least 1600px).
+  // Leave "" to show a plain dark background.
+  heroImage: "",
   // Shown in the cart. Leave as text; delivery is confirmed on WhatsApp.
   deliveryNote: "Cash on delivery. Delivery charges are confirmed on WhatsApp.",
 };
