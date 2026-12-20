@@ -586,3 +586,15 @@ a.card-media { text-decoration: none; color: inherit; }
 .site-header .logo { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
 .site-header.menu-open .logo { transform: scale(1.3); }
 @media (prefers-reduced-motion: reduce) { .site-header .logo { transition: none; } }
+
+/* Decant set: what's inside */
+.set-inside { margin-top: 3rem; max-width: 760px; }
+.set-inside h2 { font-size: 1.6rem; margin: 0 0 .5rem; }
+.inside-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.inside-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.inside-name { display: flex; flex-direction: column; min-width: 0; }
+.inside-name a { text-decoration: none; font-size: 1.05rem; }
+.inside-name a:hover { text-decoration: underline; }
+.inside-name .card-brand { display: block; }
+.inside-notes { color: var(--muted); font-size: .88rem; }
+.inside-size { white-space: nowrap; color: var(--muted); }

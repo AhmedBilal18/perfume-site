@@ -155,7 +155,8 @@
     const msg = [
       `New order ${ref}`,
       "",
-      ...items.map((it) => `- ${it.p.brand} ${it.p.name} (${it.o.label}) x${it.qty} = ${money(it.total)}`),
+      ...items.map((it) => `- ${it.p.kind === "set" ? "" : it.p.brand + " "}${it.p.name} (${it.o.label}) x${it.qty} = ${money(it.total)}` +
+        (it.p.kind === "set" ? (it.p.items || []).map((i) => `\n    • ${i.name}${i.size ? ` (${i.size})` : ""}`).join("") : "")),
       "",
       `Subtotal: ${money(sub)}`,
       `Delivery: ${fee === 0 ? "Free" : money(fee)}`,

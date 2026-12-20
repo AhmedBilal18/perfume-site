@@ -27,7 +27,10 @@
     : bottleSvg;
   $("#pBrand").textContent = p.brand;
   $("#pName").textContent = p.name;
-  $("#pMeta").textContent = [{ men: "For Him", women: "For Her", unisex: "Unisex" }[p.gender] || cap(p.gender), d.year ? `Launched ${d.year}` : ""].filter(Boolean).join(" · ");
+  const isSet = p.kind === "set";
+  const genderLabel = p.gender ? { men: "For Him", women: "For Her", unisex: "Unisex" }[p.gender] || cap(p.gender) : "";
+  $("#pMeta").textContent = [genderLabel, d.year ? `Launched ${d.year}` : ""].filter(Boolean).join(" · ");
+  if (isSet) document.querySelector('label[for="pSize"]').textContent = "Set";
   $("#pDesc").textContent = d.description || p.notes;
 
   const select = $("#pSize");
@@ -48,9 +51,25 @@
   });
   $("#pWa").addEventListener("click", () => {
     const o = opt();
-    const msg = `Hi ${S.name}, I'd like to order:\n${p.brand} ${p.name} (${o.label}) - ${money(o.price)}\n\nIs it available?`;
+    const inside = isSet ? `\n${p.items.map((i) => `  • ${i.name}${i.size ? ` (${i.size})` : ""}`).join("\n")}` : "";
+    const msg = `Hi ${S.name}, I'd like to order:\n${isSet ? "" : p.brand + " "}${p.name} (${o.label}) - ${money(o.price)}${inside}\n\nIs it available?`;
     window.open(waLink(msg), "_blank", "noopener");
   });
+
+  // Decant set: list the perfumes inside instead of notes and performance
+  if (isSet) {
+    $("#pInside").hidden = false;
+    $("#pInsideList").innerHTML = p.items
+      .map((i) => {
+        const name = i.ref
+          ? `<a href="product.html?id=${encodeURIComponent(i.ref.id)}"><span class="card-brand">${escapeHtml(i.ref.brand)}</span>${escapeHtml(i.ref.name)}</a>`
+          : `<span>${escapeHtml(i.name)}</span>`;
+        const notes = i.ref && i.ref.notes ? `<span class="inside-notes">${escapeHtml(i.ref.notes)}</span>` : "";
+        return `<li><div class="inside-name">${name}${notes}</div><span class="inside-size">${escapeHtml(i.size)}</span></li>`;
+      })
+      .join("");
+    return;
+  }
 
   // Details (only if this perfume has them)
   if (!p.details) return;

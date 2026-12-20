@@ -16,6 +16,15 @@
 //            products labelled "Bestseller" are shown in the Bestsellers row on the home page
 //   soldOut  true to show "Sold out" and disable ordering
 //   details  optional extra info for the perfume's own page (see Creed Aventus for the format)
+//
+// Decant sets (shown under Shop > Decant sets): add an entry with kind: "set".
+//   brand    "Decant set"
+//   gender   optional: "men", "women" or "unisex" also lists the set on that page; leave it out otherwise
+//   contains the decants in the set: { id: "<perfume id from this list>", size: "10 ml" }
+//            or, for a perfume not in this list, { name: "Brand Perfume name", size: "10 ml" }
+//   options  usually one: { label: "4 × 10 ml", type: "set", price: ... }
+//   details  optional: { description: "...", seasons: ["summer"] } (seasons are used by the filter)
+//   The card's notes line is filled in automatically with the perfumes in the set.
 window.PRODUCTS = [
   {
     id: "dior-sauvage",
@@ -263,5 +272,26 @@ window.PRODUCTS = [
       { label: "5 ml decant", type: "decant", price: 7000 },
       { label: "10 ml decant", type: "decant", price: 13000 },
     ],
+  },
+  // SAMPLE decant set: rename, change the contents and price, or copy it to make more
+  // (e.g. a "Summer Set" with { id, size: "10 ml" } for four summer scents).
+  {
+    id: "set-discovery-him",
+    kind: "set",
+    name: "Discovery Set for Him",
+    brand: "Decant set",
+    gender: "men",
+    image: "",
+    labels: ["New"], // SAMPLE
+    contains: [
+      { id: "dior-sauvage", size: "10 ml" },
+      { id: "chanel-bleu", size: "10 ml" },
+      { id: "creed-aventus", size: "10 ml" },
+      { id: "versace-eros", size: "10 ml" },
+    ],
+    details: {
+      description: "Four popular men's scents in 10 ml decants, so you can try each one for a week or two before choosing a full bottle.",
+    },
+    options: [{ label: "4 × 10 ml", type: "set", price: 22000 }], // SAMPLE price
   },
 ];

@@ -31,7 +31,11 @@ Add `labels: ["Bestseller"]`, `labels: ["New"]` or both, for example `labels: ["
 
 ### Shop pages
 
-`shop.html` lists perfumes on their own, with sorting but no filter panel. Its links: `shop.html` (all), `shop.html?filter=men`, `?filter=women`, `?filter=unisex`, `?type=decant`. The Filter panel is on the home page.
+`shop.html` lists perfumes on their own, with sorting but no filter panel. The menu's Shop links are For Him (`?filter=men`), For Her (`?filter=women`), Unisex (`?filter=unisex`) and Decant sets (`?type=set`). `shop.html` on its own, `?type=decant` and `?type=bottle` also work. The Filter panel is on the home page.
+
+### Decant sets
+
+A set (for example a "Summer Set" of 4 × 10 ml) is an entry in `js/products.js` with `kind: "set"`, a `contains` list and one price. There is a sample, "Discovery Set for Him", at the end of the file to copy; the instructions are at the top of the file. A set's page lists the perfumes inside, and orders list them too. Give a set a `gender` only if it should also appear under For Him, For Her or Unisex.
 
 ### Adding the big photo at the top of the home page
 

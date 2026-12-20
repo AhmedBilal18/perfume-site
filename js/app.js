@@ -3,6 +3,17 @@
   const PRODUCTS = window.PRODUCTS || [];
   const CART_KEY = "ardy-cart";
 
+  // Decant sets: work out each item's perfume name and fill in the card's notes line
+  PRODUCTS.forEach((p) => {
+    if (p.kind !== "set") return;
+    p.brand = p.brand || "Decant set";
+    p.items = (p.contains || []).map((c) => {
+      const ref = c.id && PRODUCTS.find((x) => x.id === c.id && x.kind !== "set");
+      return { ref, name: ref ? `${ref.brand} ${ref.name}` : c.name || "", size: c.size || "" };
+    });
+    if (!p.notes) p.notes = p.items.map((i) => i.name).join(", ");
+  });
+
   const $ = (sel) => document.querySelector(sel);
   const money = (n) => `${S.currency} ${Number(n).toLocaleString("en-PK")}`;
   const waLink = (text) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -83,8 +94,8 @@
           </div>
           <p class="card-notes">${escapeHtml(niceNotes(p.notes))}</p>
           <div class="card-row card-foot">
-            <span class="card-price">${p.soldOut ? "Sold out" : `From ${money(from)}`}</span>
-            <span class="card-sizes">${n} ${n === 1 ? "size" : "sizes"}</span>
+            <span class="card-price">${p.soldOut ? "Sold out" : n === 1 ? money(from) : `From ${money(from)}`}</span>
+            <span class="card-sizes">${p.kind === "set" && n === 1 ? escapeHtml(p.options[0].label) : `${n} ${n === 1 ? "size" : "sizes"}`}</span>
           </div>
           <div class="size-pop" role="group" aria-label="Choose a size" hidden>${sizes}</div>
         </div>
@@ -109,11 +120,11 @@
   const det = (p, k) => (p.details && p.details[k]) || [];
   // option: true = checked per size (a perfume matches if one of its sizes fits both Size and Price)
   const FACETS = [
-    { key: "gender", label: "Gender", get: (p) => [p.gender], fmt: (v) => GENDER_LABEL[v] || cap(v), order: ["men", "women", "unisex"] },
-    { key: "brand", label: "Brand", get: (p) => [p.brand] },
+    { key: "gender", label: "Gender", get: (p) => (p.gender ? [p.gender] : []), fmt: (v) => GENDER_LABEL[v] || cap(v), order: ["men", "women", "unisex"] },
+    { key: "brand", label: "Brand", get: (p) => (p.kind === "set" ? [] : [p.brand]) },
     { key: "family", label: "Scent family", get: (p) => p.family || [] },
     { key: "concentration", label: "Concentration", get: (p) => (p.concentration ? [p.concentration] : []), order: ["EDT", "EDP", "Parfum", "Extrait"] },
-    { key: "type", label: "Size", option: true, get: (p) => p.options.map((o) => o.type), fmt: (v) => (v === "decant" ? "Decants" : "Full bottles"), order: ["decant", "bottle"] },
+    { key: "type", label: "Size", option: true, get: (p) => p.options.map((o) => o.type), fmt: (v) => ({ decant: "Decants", bottle: "Full bottles", set: "Decant sets" }[v] || cap(v)), order: ["decant", "bottle", "set"] },
     { key: "price", label: "Price", option: true, values: PRICE_RANGES.map((r) => r.id), fmt: (v) => PRICE_RANGES.find((r) => r.id === v).label },
     { key: "season", label: "Season", get: (p) => det(p, "seasons"), fmt: cap, order: ["spring", "summer", "fall", "winter"] },
     { key: "time", label: "Day or night", get: (p) => det(p, "time"), fmt: cap, order: ["day", "night"] },
@@ -151,7 +162,10 @@
     newest: (a, b) => ((b.details && b.details.year) || 0) - ((a.details && a.details.year) || 0),
     name: (a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`),
   };
-  const plural = (n) => `${n} ${n === 1 ? "perfume" : "perfumes"}`;
+  const plural = (n) => {
+    const onlySets = sel.type.size === 1 && sel.type.has("set");
+    return `${n} ${onlySets ? (n === 1 ? "set" : "sets") : n === 1 ? "perfume" : "perfumes"}`;
+  };
 
   function renderGrid() {
     const list = PRODUCTS.filter((p) => matches(p)).sort(SORTS[sort] || SORTS.featured);
@@ -222,10 +236,10 @@
     const g = sel.gender.size === 1 ? [...sel.gender][0] : "";
     const type = sel.type.size === 1 ? [...sel.type][0] : "";
     const titles = {
-      "": { "": "All perfumes", decant: "Decants", bottle: "Full bottles" },
-      men: { "": "For Him", decant: "Decants for him", bottle: "Full bottles for him" },
-      women: { "": "For Her", decant: "Decants for her", bottle: "Full bottles for her" },
-      unisex: { "": "Unisex fragrances", decant: "Unisex decants", bottle: "Unisex full bottles" },
+      "": { "": "All perfumes", decant: "Decants", bottle: "Full bottles", set: "Decant sets" },
+      men: { "": "For Him", decant: "Decants for him", bottle: "Full bottles for him", set: "Decant sets for him" },
+      women: { "": "For Her", decant: "Decants for her", bottle: "Full bottles for her", set: "Decant sets for her" },
+      unisex: { "": "Unisex fragrances", decant: "Unisex decants", bottle: "Unisex full bottles", set: "Unisex decant sets" },
     };
     const title = query.trim() ? `Results for "${query.trim()}"` : (titles[g] || titles[""])[type] || "All perfumes";
     t.textContent = title;
@@ -241,6 +255,7 @@
   function applyFilter(f) {
     FACETS.forEach((x) => sel[x.key].clear());
     if (["men", "women", "unisex"].includes(f)) sel.gender.add(f);
+    if (f === "sets") sel.type.add("set");
     if (grid) renderGrid();
   }
 
@@ -613,7 +628,7 @@
   const params = new URLSearchParams(location.search);
   if (grid && (params.get("filter") || params.get("type"))) {
     applyFilter(params.get("filter"));
-    if (["decant", "bottle"].includes(params.get("type"))) sel.type.add(params.get("type"));
+    if (["decant", "bottle", "set"].includes(params.get("type"))) sel.type.add(params.get("type"));
   }
   const initialQ = new URLSearchParams(location.search).get("q");
   if (grid && initialQ) {
