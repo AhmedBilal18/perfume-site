@@ -9,7 +9,7 @@
   const hero = canvas.parentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const COLOR = "255,243,223";
-  const FLOW_X = 4, FLOW_Y = -11; // shared drift (px per second): gently up and to the right
+  const FLOW_X = 3.3, FLOW_Y = -9; // shared drift (px per second): gently up and to the right
 
   let w = 0, h = 0, parts = [];
   let last = 0, running = false, visible = true, raf = 0;
