@@ -503,8 +503,8 @@
 
   // ---------- Header: logo monogram ----------
   // When the menu opens, "ARDY" turns into the RD monogram: A and Y fade away, the R flips
-  // to face left and slides against the D so the two letters share one upright stroke.
-  // The positions are measured from the real letter shapes, so the strokes line up at any size.
+  // to face left and slides up to the D, leaving a small gap between them.
+  // The positions are measured from the real letter shapes, so the gap stays even at any size.
   const logo = $("#logo");
   function fitMonogram() {
     const r = logo && logo.querySelector(".lg-r");
@@ -516,30 +516,7 @@
     const rL = mR.actualBoundingBoxLeft, rR = mR.actualBoundingBoxRight; // ink extents from the text origin
     const dL = mD.actualBoundingBoxLeft, dR = mD.actualBoundingBoxRight;
     const wR = rL + rR, wD = dL + dR;
-    const asc = Math.ceil(Math.max(mR.actualBoundingBoxAscent, mD.actualBoundingBoxAscent)) + 2;
-    const desc = Math.ceil(Math.max(mR.actualBoundingBoxDescent, mD.actualBoundingBoxDescent)) + 2;
-
-    // Find how far the flipped R must overlap the D for the two stems to coincide:
-    // that is where the combined ink covers the fewest pixels.
-    const W = Math.ceil(wR + wD) + 8, H = asc + desc;
-    const cv = c.canvas; cv.width = W; cv.height = H;
-    c.font = getComputedStyle(r).font;
-    const inkAt = (o) => {
-      c.clearRect(0, 0, W, H);
-      const dLeft = wR + 4 - o; // D's ink starts here
-      c.fillText("D", dLeft + dL, asc);
-      // flipped R, its ink spanning [4, 4 + wR]
-      c.save(); c.translate(4 + wR - rL, asc); c.scale(-1, 1); c.fillText("R", 0, 0); c.restore();
-      const px = c.getImageData(0, 0, W, H).data;
-      let n = 0;
-      for (let i = 3; i < px.length; i += 4) if (px[i] > 100) n++;
-      return n;
-    };
-    let best = 0, bestInk = Infinity;
-    for (let o = 0; o <= wD * 0.6; o += 0.5) {
-      const ink = inkAt(o);
-      if (ink < bestInk - 0.5) { bestInk = ink; best = o; }
-    }
+    const gap = parseFloat(getComputedStyle(r).fontSize) * 0.08; // small space between the two letters
 
     // Place the pair so the monogram sits where the centre of "ARDY" was
     const a = logo.querySelector(".lg-a"), y = logo.querySelector(".lg-y");
@@ -547,9 +524,9 @@
     const left = a.offsetLeft - mA.actualBoundingBoxLeft;
     const right = y.offsetLeft + mY.actualBoundingBoxRight;
     const centre = (left + right) / 2;
-    const union = wR + wD - best;
+    const union = wR + gap + wD;
     const rInkNow = r.offsetLeft - rL, dInkNow = d.offsetLeft - dL;
-    const rInkTarget = centre - union / 2, dInkTarget = rInkTarget + wR - best;
+    const rInkTarget = centre - union / 2, dInkTarget = rInkTarget + wR + gap;
     logo.style.setProperty("--r-origin", `${(rR - rL) / 2}px`); // flip around the R's own ink centre
     logo.style.setProperty("--r-shift", `${rInkTarget - rInkNow}px`);
     logo.style.setProperty("--d-shift", `${dInkTarget - dInkNow}px`);
