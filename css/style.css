@@ -600,8 +600,13 @@ a.card-media { text-decoration: none; color: inherit; }
 .inside-size { white-space: nowrap; color: var(--muted); }
 
 /* Announcement bar (home page) */
-.announce { background: #1f1c1a; color: #fff; font-size: .92rem; }
-.ann-inner { display: grid; grid-template-columns: 1fr minmax(0, 46rem) 1fr; align-items: center; height: 44px; }
+.announce { background: #1f1c1a; color: #fff; font-size: .8rem; letter-spacing: .01em; position: sticky; top: 0; z-index: 11; }
+:root { --ann-h: 44px; }
+/* the bar stays at the top while scrolling, with the header pinned just under it */
+.announce:not([hidden]) + .site-header { top: var(--ann-h); }
+html { scroll-padding-top: calc(72px + 1rem); }
+html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h) + 1rem); }
+.ann-inner { display: grid; grid-template-columns: 1fr minmax(0, 46rem) 1fr; align-items: center; height: var(--ann-h); }
 .ann-main { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; height: 100%; }
 .ann-arrow, .ann-pause {
   background: none; border: 0; color: rgba(255, 255, 255, .85); cursor: pointer; padding: .35rem; display: grid; place-items: center; flex: none;
@@ -637,8 +642,8 @@ a.card-media { text-decoration: none; color: inherit; }
   .ann-main { grid-column: 1; }
   .ann-ctrl { grid-column: 2; padding-left: .25rem; }
   .ann-dots { display: none; }
-  .announce { font-size: .8rem; }
-  .ann-inner { height: 52px; }
+  :root { --ann-h: 48px; }
+  .announce { font-size: .74rem; }
   .ann-msg { white-space: normal; line-height: 1.35; padding: 0 .25rem; }
   .ann-msg a, .ann-msg span { overflow: visible; }
 }
