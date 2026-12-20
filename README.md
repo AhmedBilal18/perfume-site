@@ -29,6 +29,14 @@ Without a photo, the product shows a plain bottle outline.
 
 Add `labels: ["Bestseller"]`, `labels: ["New"]` or both, for example `labels: ["Limited Edition", "New"]`, to a product in `js/products.js`. Labels appear on the product photo. Every product labelled **Bestseller** also shows in the Bestsellers row at the top of the home page. The current labels are samples.
 
+### Messages bar at the top of the home page
+
+The dark bar above the header rotates up to 3 messages. Edit them in `announcements` in `js/config.js` (text, plus an optional link). `{freeDeliveryFrom}` in a message is replaced with the free-delivery amount. One message shows on its own, without arrows.
+
+### Tab icon
+
+`favicon.svg` (browser tab), `favicon-32.png` (older browsers) and `apple-touch-icon.png` (iPhone home screen) show the RD monogram, drawn from the logo's Cormorant Garamond letters.
+
 ### Shop pages
 
 `shop.html` lists perfumes on their own, with sorting but no filter panel. The menu's Shop links are For Him (`?filter=men`), For Her (`?filter=women`), Unisex (`?filter=unisex`) and Decant sets (`?type=set`). `shop.html` on its own, `?type=decant` and `?type=bottle` also work. The Filter panel is on the home page.

@@ -516,6 +516,83 @@
   menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
   menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
 
+  // ---------- Announcement bar (home page) ----------
+  // Up to 3 messages from config.js. Each shows for 5 seconds while its line fills,
+  // then slides to the next. Arrows step through them; the pause button stops the rotation.
+  const annBox = $("#announce");
+  const annList = ((S.announcements || []).filter((a) => a && a.text)).slice(0, 3);
+  if (annBox && annList.length) {
+    const fill = (t) => escapeHtml(t.replace("{freeDeliveryFrom}", money(S.freeDeliveryFrom || 0)));
+    const chev = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d}"/></svg>`;
+    const many = annList.length > 1;
+    annBox.innerHTML = `
+      <div class="container ann-inner">
+        <div class="ann-main">
+          ${many ? `<button type="button" class="ann-arrow" data-step="-1" aria-label="Previous message">${chev("m15 6-6 6 6 6")}</button>` : ""}
+          <div class="ann-track">
+            ${annList.map((a, i) => {
+              const body = a.link ? `<a href="${escapeHtml(a.link)}">${fill(a.text)}</a>` : `<span>${fill(a.text)}</span>`;
+              return `<p class="ann-msg${i === 0 ? " is-active" : ""}" ${i === 0 ? "" : 'aria-hidden="true"'}>${body}</p>`;
+            }).join("")}
+          </div>
+          ${many ? `<button type="button" class="ann-arrow" data-step="1" aria-label="Next message">${chev("m9 6 6 6-6 6")}</button>` : ""}
+        </div>
+        ${many ? `
+        <div class="ann-ctrl">
+          <button type="button" class="ann-pause" aria-label="Pause messages" aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <div class="ann-dots">
+            ${annList.map((_, i) => `<button type="button" class="ann-dot${i === 0 ? " is-active" : ""}" data-go="${i}" aria-label="Show message ${i + 1}"><span></span></button>`).join("")}
+          </div>
+        </div>` : ""}
+      </div>`;
+    annBox.hidden = false;
+
+    if (many) {
+      const msgs = [...annBox.querySelectorAll(".ann-msg")];
+      const dots = [...annBox.querySelectorAll(".ann-dot")];
+      const pauseBtn = annBox.querySelector(".ann-pause");
+      let cur = 0;
+      let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const show = (next, dir) => {
+        if (next === cur) return;
+        const from = msgs[cur], to = msgs[next];
+        msgs.forEach((m) => m.classList.remove("from-left", "from-right", "to-left", "to-right"));
+        from.classList.remove("is-active");
+        from.classList.add(dir > 0 ? "to-left" : "to-right");
+        from.setAttribute("aria-hidden", "true");
+        to.classList.add(dir > 0 ? "from-right" : "from-left");
+        void to.offsetWidth; // start the slide from the side
+        to.classList.add("is-active");
+        to.classList.remove("from-left", "from-right");
+        to.removeAttribute("aria-hidden");
+        dots[cur].classList.remove("is-active");
+        dots[next].classList.add("is-active"); // its progress line starts again from empty
+        cur = next;
+      };
+      const step = (d) => show((cur + d + msgs.length) % msgs.length, d);
+
+      dots.forEach((dot) => dot.querySelector("span").addEventListener("animationend", () => step(1)));
+      annBox.addEventListener("click", (e) => {
+        const arrow = e.target.closest("[data-step]");
+        const dot = e.target.closest("[data-go]");
+        if (arrow) step(Number(arrow.dataset.step));
+        else if (dot) { const n = Number(dot.dataset.go); show(n, n > cur ? 1 : -1); }
+      });
+      const setPaused = (p) => {
+        paused = p;
+        annBox.classList.toggle("is-paused", p);
+        pauseBtn.setAttribute("aria-pressed", String(p));
+        pauseBtn.setAttribute("aria-label", p ? "Play messages" : "Pause messages");
+      };
+      pauseBtn.addEventListener("click", () => setPaused(!paused));
+      setPaused(paused);
+    }
+  }
+
   // ---------- Header: logo monogram ----------
   // When the menu opens, "ARDY" turns into the RD monogram: A and Y fade away, the R flips
   // to face left and slides up to the D, leaving a small gap between them.

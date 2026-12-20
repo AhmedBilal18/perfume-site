@@ -14,6 +14,13 @@ window.STORE = {
   // Delivery charges (in PKR). Orders of freeDeliveryFrom or more get free delivery.
   deliveryFee: 450,
   freeDeliveryFrom: 20000,
+  // Messages in the dark bar at the top of the home page (up to 3; they rotate).
+  // {freeDeliveryFrom} is replaced with the amount above. link is optional ("" for none).
+  announcements: [
+    { text: "Complimentary delivery on orders of {freeDeliveryFrom} or more", link: "faq.html" },
+    { text: "New: Decant sets, try four scents before you commit", link: "shop.html?type=set" },
+    { text: "Cash on delivery, JazzCash, Easypaisa or bank transfer", link: "faq.html" },
+  ],
   // Shown in the cart.
   deliveryNote: "Free delivery on orders of PKR 20,000 or more. PKR 450 delivery below that.",
 

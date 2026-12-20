@@ -598,3 +598,54 @@ a.card-media { text-decoration: none; color: inherit; }
 .inside-name .card-brand { display: block; }
 .inside-notes { color: var(--muted); font-size: .88rem; }
 .inside-size { white-space: nowrap; color: var(--muted); }
+
+/* Announcement bar (home page) */
+.announce { background: #1f1c1a; color: #fff; font-size: .92rem; }
+.ann-inner { display: grid; grid-template-columns: 1fr minmax(0, 46rem) 1fr; align-items: center; height: 44px; }
+.ann-main { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; height: 100%; }
+.ann-arrow, .ann-pause {
+  background: none; border: 0; color: rgba(255, 255, 255, .85); cursor: pointer; padding: .35rem; display: grid; place-items: center; flex: none;
+}
+.ann-arrow:hover, .ann-pause:hover { color: #fff; }
+.ann-track { position: relative; flex: 1; height: 100%; overflow: hidden; }
+.ann-msg {
+  position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  opacity: 0; transform: translateX(24px); transition: opacity .45s ease, transform .45s ease; pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ann-msg.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.ann-msg.from-left { transform: translateX(-24px); transition: none; }
+.ann-msg.from-right { transform: translateX(24px); transition: none; }
+.ann-msg.to-left { transform: translateX(-24px); }
+.ann-msg.to-right { transform: translateX(24px); }
+.ann-msg a, .ann-msg span { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.ann-msg a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ann-ctrl { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: .9rem; }
+.ann-pause .i-play { display: none; }
+.announce.is-paused .ann-pause .i-play { display: block; }
+.announce.is-paused .ann-pause .i-pause { display: none; }
+.ann-dots { display: flex; gap: .6rem; }
+.ann-dot { background: none; border: 0; padding: .6rem 0; cursor: pointer; width: 2.75rem; }
+.ann-dot span { display: block; height: 1px; background: rgba(255, 255, 255, .4); position: relative; overflow: hidden; }
+.ann-dot span::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.ann-dot.is-active span::after { animation: ann-fill 5s linear forwards; }
+.announce.is-paused .ann-dot.is-active span::after,
+.announce:hover .ann-dot.is-active span::after { animation-play-state: paused; }
+@keyframes ann-fill { to { transform: scaleX(1); } }
+@media (max-width: 900px) {
+  .ann-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .ann-main { grid-column: 1; }
+  .ann-ctrl { grid-column: 2; padding-left: .25rem; }
+  .ann-dots { display: none; }
+  .announce { font-size: .8rem; }
+  .ann-inner { height: 52px; }
+  .ann-msg { white-space: normal; line-height: 1.35; padding: 0 .25rem; }
+  .ann-msg a, .ann-msg span { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ann-msg { transition: none; transform: none !important; }
+}
+@media (max-width: 360px) {
+  .ann-arrow, .ann-pause { padding: .25rem .15rem; }
+  .ann-main { gap: .15rem; }
+}
