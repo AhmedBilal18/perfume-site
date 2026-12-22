@@ -11,7 +11,7 @@
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -67,41 +67,43 @@
     <div class="product-top">
       <div class="product-media" id="pMedia"></div>
       <div class="product-info">
-        <p class="card-brand" id="pBrand"></p>
-        <h1 class="product-name" id="pName"></h1>
-        <p class="product-meta muted" id="pMeta"></p>
-        <p class="product-desc" id="pDesc"></p>
-        <label class="field-label" for="pSize">Size</label>
-        <select id="pSize" class="product-select"></select>
-        <p class="product-price" id="pPrice"></p>
-        <div class="product-actions">
-          <button class="btn btn-outline" id="pAdd">Add to cart</button>
-          <button class="btn btn-primary" id="pWa">Order on WhatsApp</button>
-        </div>
+        <p class="pd-brand" id="pBrand"></p>
+        <h1 class="pd-name" id="pName"></h1>
+        <p class="pd-conc" id="pConc"></p>
+        <p class="pd-family" id="pFamily"></p>
+        <p class="pd-desc" id="pDesc"></p>
+        <p class="pd-meta" id="pMeta"></p>
+
+        <div class="pd-price-row"><span class="pd-price" id="pPrice"></span><span class="pd-per" id="pPer"></span></div>
+        <p class="pd-label" id="pSizeLabel">Size</p>
+        <div class="pd-sizes" id="pSizes" role="radiogroup" aria-labelledby="pSizeLabel"></div>
         <p class="badge-inline" id="pSold" hidden>Sold out</p>
+        <button type="button" class="btn btn-primary btn-block pd-add" id="pAdd">Add to cart</button>
+        <button type="button" class="pd-wa" id="pWa">Or order on WhatsApp</button>
+
+        <ul class="pd-perks" id="pPerks"></ul>
+
+        <div class="pd-acc">
+          <details id="accInside" open hidden>
+            <summary>What's inside</summary>
+            <ul class="inside-list" id="pInsideList"></ul>
+          </details>
+          <details id="accNotes" open hidden>
+            <summary>Notes</summary>
+            <dl class="pyramid" id="pPyramid"></dl>
+          </details>
+          <details id="accWorn" hidden>
+            <summary>Best worn</summary>
+            <div class="tag-row" id="pSeasons"></div>
+            <div class="tag-row" id="pTime"></div>
+          </details>
+          <details id="accPerf" hidden>
+            <summary>Performance</summary>
+            <div class="meter-list" id="pPerf"></div>
+            <p class="muted small" id="pPerfNote"></p>
+          </details>
+        </div>
       </div>
-    </div>
-
-    <section class="set-inside" id="pInside" hidden>
-      <h2>What's inside</h2>
-      <ul class="inside-list" id="pInsideList"></ul>
-    </section>
-
-    <div class="product-details" id="pDetails" hidden>
-      <section class="detail-block">
-        <h2>Notes</h2>
-        <dl class="pyramid" id="pPyramid"></dl>
-      </section>
-      <section class="detail-block">
-        <h2>Best worn</h2>
-        <div class="tag-row" id="pSeasons"></div>
-        <div class="tag-row" id="pTime"></div>
-      </section>
-      <section class="detail-block">
-        <h2>Performance</h2>
-        <div class="meter-list" id="pPerf"></div>
-        <p class="muted small" id="pPerfNote"></p>
-      </section>
     </div>
 
     <p class="empty" id="pNotFound" hidden>We couldn't find this perfume. <a href="shop.html">Back to shop</a></p>
@@ -184,6 +186,6 @@
   <script src="js/config.js?v=26"></script>
   <script src="js/products.js?v=28"></script>
   <script src="js/app.js?v=28"></script>
-  <script src="js/product.js?v=26"></script>
+  <script src="js/product.js?v=30"></script>
 </body>
 </html>
