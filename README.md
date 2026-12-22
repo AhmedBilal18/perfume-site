@@ -51,7 +51,7 @@ A set (for example a "Summer Set" of 4 × 10 ml) is an entry in `js/products.js`
 
 ### The sliding banner at the top of the home page
 
-The top of the home page is a sliding banner. Edit the slides in `heroSlides` in `js/config.js`: each has a photo, a small line, a title, a sentence and a button (an optional second button too). Slides change every 6 seconds, can be swiped, and pause on hover or with the pause button.
+The top of the home page is a sliding banner. Edit the slides in `heroSlides` in `js/config.js`: each has a photo, a small line, a title, a sentence and a button (an optional second button too). Slides crossfade every 6 seconds, can be swiped, and pause on hover or with the pause button.
 
 - `fit: "bottle"` is for a product photo on a white background: it is shown in a soft spotlight.
 - `fit: "photo"` is for a square or upright styled photo (like the Aventus one): it sits on the right (on top on phones) and fades into the slide colour set with `bg`, e.g. `bg: "#4a3d36"`.

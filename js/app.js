@@ -318,19 +318,17 @@
         a.classList.remove("is-on");
         b.classList.add("is-on");
       } else {
+        // crossfade: the next slide fades in on top while the current one stays fully visible underneath
         busy = true;
-        b.style.transition = "none";
-        b.style.transform = `translateX(${dir * 100}%)`;
-        b.classList.add("is-on");
-        b.offsetWidth; // apply the start position before animating
-        b.style.transition = a.style.transition = "";
-        b.style.transform = "translateX(0)";
-        a.style.transform = `translateX(${-dir * 100}%)`;
+        a.classList.add("is-under");
+        b.classList.add("is-on", "is-fading");
+        b.offsetWidth; // start from transparent
+        b.classList.add("is-shown");
         setTimeout(() => {
-          a.classList.remove("is-on");
-          a.style.transform = "";
+          a.classList.remove("is-on", "is-under");
+          b.classList.remove("is-fading", "is-shown");
           busy = false;
-        }, 900);
+        }, 1000);
       }
       cur = next;
       sync();

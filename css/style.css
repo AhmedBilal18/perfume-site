@@ -701,13 +701,15 @@ html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h)
 
 /* Home page sliding banner */
 .hero.is-slider { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.hero-slides { position: absolute; inset: 0; }
+.hero-slides { position: absolute; inset: 0; z-index: 0; }
 .hs-slide {
   position: absolute; inset: 0; display: none; align-items: flex-end; isolation: isolate;
-  transition: transform .9s cubic-bezier(.65, 0, .35, 1);
   background: linear-gradient(135deg, #2b2622 0%, #43372d 55%, #5e4b38 100%);
 }
-.hs-slide.is-on { display: flex; }
+.hs-slide.is-on { display: flex; z-index: 1; }
+.hs-slide.is-under { z-index: 0; }
+.hs-slide.is-fading { z-index: 2; opacity: 0; transition: opacity .95s ease; }
+.hs-slide.is-fading.is-shown { opacity: 1; }
 .hs-media { position: absolute; inset: 0; }
 /* product photo on white: a soft warm spotlight; the white blends into it.
    (Nothing here may create its own layer, or the white would not blend.) */
@@ -776,4 +778,3 @@ html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h)
   .hs-content .hero-text { font-size: .95rem; margin-bottom: 1.25rem; }
   .hs-nav { bottom: 1.1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .hs-slide { transition: none; } }
