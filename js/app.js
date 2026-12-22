@@ -1,6 +1,6 @@
 (function () {
-  // Size buttons: "5 ml decant" -> "5 ml" (a small size is obviously a decant); cart and orders keep the full label
-  const sizeText = (label) => String(label).replace(/\s+decant$/i, "");
+  // Size buttons: "5 ml decant" -> "5 ml", "100 ml bottle" -> "100 ml"; cart and orders keep the full label
+  const sizeText = (label) => String(label).replace(/\s+(decant|bottle)$/i, "");
   const S = window.STORE;
   const PRODUCTS = window.PRODUCTS || [];
   const CART_KEY = "ardy-cart";
