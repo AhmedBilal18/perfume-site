@@ -34,7 +34,7 @@ window.PRODUCTS = [
     notes: "Bergamot, pepper, ambroxan",
     concentration: "EDT", // EDT, EDP, Parfum or Extrait
     family: ["Fresh", "Spicy"], // VERIFY: scent families used by the shop filter
-    image: "",
+    image: "images/dior-sauvage.jpg",
     labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -65,7 +65,7 @@ window.PRODUCTS = [
     notes: "Citrus, incense, cedar",
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Woody", "Citrus"], // VERIFY: scent families used by the shop filter
-    image: "",
+    image: "images/chanel-bleu.jpg",
     labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
@@ -96,7 +96,7 @@ window.PRODUCTS = [
     notes: "Pineapple, birch, musk",
     concentration: "EDP", // EDT, EDP, Parfum or Extrait
     family: ["Fruity", "Woody"], // VERIFY: scent families used by the shop filter
-    image: "",
+    image: "images/creed-aventus.jpg",
     labels: ["Bestseller"], // SAMPLE: shown on the photo. Bestsellers also appear on the home page.
     // Full details shown on the perfume's own page.
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
@@ -221,7 +221,7 @@ window.PRODUCTS = [
     notes: "Mint, green apple, tonka bean",
     concentration: "EDT", // EDT, EDP, Parfum or Extrait
     family: ["Aromatic", "Gourmand"], // VERIFY: scent families used by the shop filter
-    image: "",
+    image: "images/versace-eros.jpg",
     // VERIFY: drafted from general knowledge, not yet checked against Fragrantica.
     details: {
       year: 2012,
