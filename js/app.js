@@ -276,12 +276,14 @@
       .map((sl, i) => {
         const tag = i === 0 ? "h1" : "h2";
         const media = sl.image
-          ? sl.fit === "cover"
+          ? sl.fit === "photo"
+            ? `<div class="hs-media hs-photo" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
+            : sl.fit === "cover"
             ? `<div class="hs-media hs-cover" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
             : `<div class="hs-media hs-bottle" aria-hidden="true"><span class="hs-spot"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></span></div>`
           : "";
         return `
-        <div class="hs-slide${i === 0 ? " is-on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
+        <div class="hs-slide${i === 0 ? " is-on" : ""}"${sl.bg ? ` style="background:${escapeHtml(sl.bg)}"` : ""} role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
           ${media}
           <div class="container hs-content">
             ${sl.eyebrow ? `<p class="eyebrow">${escapeHtml(sl.eyebrow)}</p>` : ""}

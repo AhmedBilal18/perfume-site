@@ -11,7 +11,10 @@ window.STORE = {
   // Sliding banner at the top of the home page. Slides change every 6 seconds and can be swiped.
   //   image:    a photo in the images folder
   //   fit:      "bottle" for a product photo on a white background (shown in a soft spotlight),
+  //             "photo" for a square or upright styled photo: shown on the right (on top on phones),
+  //                     fading into the colour in bg
   //             "cover" for a wide lifestyle photo that fills the whole banner (at least 1600px wide)
+  //   bg:       optional background colour for the slide, e.g. "#4a3d36" (match it to a "photo" backdrop)
   //   eyebrow:  small line above the title ("" for none)
   //   title, text: the catchy lines
   //   link, linkText: where the button goes and what it says
@@ -27,7 +30,7 @@ window.STORE = {
       link2: "shop.html?type=decant", linkText2: "Shop decants",
     },
     {
-      image: "images/creed-aventus.jpg", fit: "bottle",
+      image: "images/aventus-banner.webp", fit: "photo", bg: "#4a3d36",
       eyebrow: "Creed Aventus",
       title: "Bold from the first spray",
       text: "The icon everyone asks about. Start with a 5 ml decant or go straight for the bottle.",
