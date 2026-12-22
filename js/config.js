@@ -8,12 +8,13 @@ window.STORE = {
   whatsapp: "923038489393",
   whatsappDisplay: "+92 303 8489393",
   instagram: "scentwizards", // without the @
-  // Sliding banner at the top of the home page. Slides change every 6 seconds and can be swiped.
+  // Sliding banner at the top of the home page (up to 3 slides). Slides fade every 6 seconds and can be swiped.
   //   image:    a photo in the images folder
   //   fit:      "bottle" for a product photo on a white background (shown in a soft spotlight),
   //             "photo" for a square or upright styled photo: shown on the right (on top on phones),
   //                     fading into the colour in bg
   //             "cover" for a wide lifestyle photo that fills the whole banner (at least 1600px wide)
+  //   focus:    optional, which part of a "photo" to keep when phones crop it, e.g. "center 30%" (higher up)
   //   bg:       optional background colour for the slide, e.g. "#4a3d36" (match it to a "photo" backdrop)
   //   eyebrow:  small line above the title ("" for none)
   //   title, text: the catchy lines
@@ -22,7 +23,7 @@ window.STORE = {
   // Leave the list empty ([]) to show the plain "Find your signature scent" banner instead.
   heroSlides: [
     {
-      image: "images/dior-sauvage.jpg", fit: "bottle",
+      image: "images/sauvage-banner.webp", fit: "photo", bg: "#2b1e18", focus: "center 30%",
       eyebrow: "Authentic perfumes & decants",
       title: "Find your signature scent",
       text: "Original designer and niche fragrances, plus decants so you can wear a scent for a week before you commit to the bottle.",
@@ -37,20 +38,14 @@ window.STORE = {
       link: "product.html?id=creed-aventus", linkText: "Explore",
     },
     {
-      image: "images/chanel-bleu.jpg", fit: "bottle",
-      eyebrow: "Bleu de Chanel",
-      title: "Effortless, morning to night",
-      text: "One scent for the office, the dinner and everything in between.",
-      link: "product.html?id=chanel-bleu", linkText: "Explore",
-    },
-    {
-      image: "images/versace-eros.jpg", fit: "bottle",
+      image: "images/eros-banner.jpg", fit: "photo", bg: "#0b0b0b",
       eyebrow: "Versace Eros",
       title: "Made for after dark",
       text: "Sweet, loud and impossible to ignore.",
       link: "product.html?id=versace-eros", linkText: "Explore",
     },
   ],
+
   // Delivery charges (in PKR). Orders of freeDeliveryFrom or more get free delivery.
   deliveryFee: 450,
   freeDeliveryFrom: 20000,

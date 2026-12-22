@@ -260,7 +260,7 @@
   // ---------- Home page sliding banner (slides set in config.js) ----------
   (function heroSlider() {
     const wrap = $("#heroSlides");
-    const slides = (S.heroSlides || []).filter((x) => x && x.title);
+    const slides = (S.heroSlides || []).filter((x) => x && x.title).slice(0, 3); // at most 3
     if (!wrap || !slides.length) return;
     const hero = wrap.parentElement;
     const DELAY = 6000;
@@ -277,7 +277,7 @@
         const tag = i === 0 ? "h1" : "h2";
         const media = sl.image
           ? sl.fit === "photo"
-            ? `<div class="hs-media hs-photo" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
+            ? `<div class="hs-media hs-photo" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt=""${sl.focus ? ` style="object-position:${escapeHtml(sl.focus)}"` : ""} ${i ? 'loading="lazy"' : ""}></div>`
             : sl.fit === "cover"
             ? `<div class="hs-media hs-cover" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
             : `<div class="hs-media hs-bottle" aria-hidden="true"><span class="hs-spot"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></span></div>`
