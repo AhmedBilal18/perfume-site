@@ -1,4 +1,6 @@
 (function () {
+  // Size buttons: "5 ml decant" -> "5 ml" (a small size is obviously a decant); cart and orders keep the full label
+  const sizeText = (label) => String(label).replace(/\s+decant$/i, "");
   const S = window.STORE;
   const PRODUCTS = window.PRODUCTS || [];
   const CART_KEY = "ardy-cart";
@@ -509,7 +511,7 @@
     $("#spPrice").textContent = money(o.price);
     const ml = mlOf(o.label);
     $("#spPer").textContent = ml ? `${money(Math.round(o.price / ml))} / ml` : "";
-    $("#spSizeLabel").textContent = `Size: ${o.label}`;
+    $("#spSizeLabel").textContent = `Size: ${sizeText(o.label)}`;
   }
   function openSizePane(p, from) {
     if (!pane) buildPane();
@@ -520,7 +522,7 @@
     $("#spSub").textContent = p.kind === "set" ? `${(p.items || []).length} perfumes` : CONC[p.concentration] || p.concentration || "";
     $("#spMedia").innerHTML = p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.brand + " " + p.name)}">` : bottleSvg;
     $("#spSizes").innerHTML = p.options
-      .map((o, i) => `<button type="button" role="radio" data-opt="${i}">${escapeHtml(o.label)}</button>`)
+      .map((o, i) => `<button type="button" role="radio" data-opt="${i}">${escapeHtml(sizeText(o.label))}</button>`)
       .join("");
     $("#spDetails").href = productUrl(p);
     selectSize(0);
@@ -807,7 +809,7 @@
       renderCart();
     },
   };
-  window.ARDY = { money, waLink, escapeHtml, bottleSvg, addToCart, toast, openCart, cart: cartApi };
+  window.ARDY = { sizeText, money, waLink, escapeHtml, bottleSvg, addToCart, toast, openCart, cart: cartApi };
 
   if (grid) renderGrid();
   renderCart();

@@ -1,6 +1,6 @@
 (function () {
   const S = window.STORE;
-  const { money, waLink, escapeHtml, bottleSvg, addToCart, openCart } = window.ARDY;
+  const { sizeText, money, waLink, escapeHtml, bottleSvg, addToCart, openCart } = window.ARDY;
   const $ = (sel) => document.querySelector(sel);
 
   const LONGEVITY = ["Very weak", "Weak", "Moderate", "Long lasting", "Eternal"];
@@ -46,7 +46,7 @@
   // ---------- Sizes, price, add to cart ----------
   let opt = 0;
   $("#pSizes").innerHTML = p.options
-    .map((o, i) => `<button type="button" role="radio" data-opt="${i}">${escapeHtml(o.label)}</button>`)
+    .map((o, i) => `<button type="button" role="radio" data-opt="${i}">${escapeHtml(sizeText(o.label))}</button>`)
     .join("");
   function select(i) {
     opt = i;
@@ -60,7 +60,7 @@
     $("#pPrice").textContent = money(o.price);
     const ml = mlOf(o.label);
     $("#pPer").textContent = ml ? `${money(Math.round(o.price / ml))} / ml` : "";
-    $("#pSizeLabel").textContent = `Size: ${o.label}`;
+    $("#pSizeLabel").textContent = `Size: ${sizeText(o.label)}`;
   }
   $("#pSizes").addEventListener("click", (e) => {
     const b = e.target.closest("[data-opt]");
