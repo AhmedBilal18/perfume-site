@@ -72,9 +72,6 @@
     const media = p.image ? `<img src="${escapeHtml(p.image)}" alt="${title}" loading="lazy">` : bottleSvg;
     const from = Math.min(...p.options.map((o) => o.price));
     const n = p.options.length;
-    const sizes = p.options
-      .map((o, i) => `<button type="button" data-opt="${i}"><span>${escapeHtml(o.label)}</span><span>${money(o.price)}</span></button>`)
-      .join("");
     return `
       <article class="card" data-id="${escapeHtml(p.id)}">
         <a class="card-media" href="${productUrl(p)}" aria-label="${title}: details">
@@ -90,14 +87,13 @@
               <p class="card-brand">${escapeHtml(p.brand)}</p>
               <h3 class="card-name"><a href="${productUrl(p)}">${escapeHtml(p.name)}</a></h3>
             </div>
-            <button type="button" class="quick-add" aria-label="Add ${title} to cart" aria-expanded="false" ${p.soldOut ? "disabled" : ""}>${bagPlus}</button>
+            <button type="button" class="quick-add" aria-label="Add ${title} to cart" aria-haspopup="dialog" ${p.soldOut ? "disabled" : ""}>${bagPlus}</button>
           </div>
           <p class="card-notes">${escapeHtml(niceNotes(p.notes))}</p>
           <div class="card-row card-foot">
             <span class="card-price">${p.soldOut ? "Sold out" : n === 1 ? money(from) : `From ${money(from)}`}</span>
             <span class="card-sizes">${p.kind === "set" && n === 1 ? escapeHtml(p.options[0].label) : `${n} ${n === 1 ? "size" : "sizes"}`}</span>
           </div>
-          <div class="size-pop" role="group" aria-label="Choose a size" hidden>${sizes}</div>
         </div>
       </article>`;
   }
@@ -320,37 +316,13 @@
   }
 
   // ---------- Quick add (bag icon on cards) ----------
-  function closePops(except) {
-    document.querySelectorAll(".size-pop").forEach((pop) => {
-      if (pop === except) return;
-      pop.hidden = true;
-      pop.closest(".card").querySelector(".quick-add").setAttribute("aria-expanded", "false");
-    });
-  }
   function onCardClick(e) {
-    const card = e.target.closest(".card");
-    if (!card) return;
-    const pop = card.querySelector(".size-pop");
     const bag = e.target.closest(".quick-add");
-    const size = e.target.closest("[data-opt]");
-    if (bag) {
-      closePops(pop);
-      pop.hidden = !pop.hidden;
-      bag.setAttribute("aria-expanded", String(!pop.hidden));
-      if (!pop.hidden) pop.querySelector("button").focus();
-    } else if (size) {
-      const p = PRODUCTS.find((x) => x.id === card.dataset.id);
-      const i = Number(size.dataset.opt);
-      addToCart(p, i);
-      toast(`Added: ${p.name} (${p.options[i].label})`);
-      closePops();
-    }
+    if (!bag) return;
+    const p = PRODUCTS.find((x) => x.id === bag.closest(".card").dataset.id);
+    if (p) openSizePane(p, bag);
   }
   [grid, bestGrid].forEach((g) => g && g.addEventListener("click", onCardClick));
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".quick-add, .size-pop")) closePops();
-  });
-  document.addEventListener("keydown", (e) => e.key === "Escape" && closePops());
 
   // ---------- Cart ----------
   let cart = load();
@@ -465,10 +437,114 @@
     drawer.setAttribute("aria-hidden", "true");
     overlay.hidden = true;
   }
+  // ---------- Size pane (opened by the bag button on a card) ----------
+  // Slides in from the right: photo, price, size buttons, link to the full page, Add to cart.
+  const CONC = { EDT: "Eau de Toilette", EDP: "Eau de Parfum", Parfum: "Parfum", Extrait: "Extrait de Parfum" };
+  const mlOf = (label) => {
+    const set = /(\d+)\s*[×x]\s*(\d+(?:\.\d+)?)\s*ml/i.exec(label);
+    if (set) return Number(set[1]) * Number(set[2]);
+    const one = /(\d+(?:\.\d+)?)\s*ml/i.exec(label);
+    return one ? Number(one[1]) : 0;
+  };
+  let pane = null, paneProduct = null, paneOpt = 0, paneReturn = null;
+  function buildPane() {
+    pane = document.createElement("aside");
+    pane.className = "drawer size-pane";
+    pane.id = "sizePane";
+    pane.setAttribute("role", "dialog");
+    pane.setAttribute("aria-modal", "true");
+    pane.setAttribute("aria-labelledby", "spName");
+    pane.setAttribute("aria-hidden", "true");
+    pane.innerHTML = `
+      <div class="sp-head">
+        <div>
+          <p class="card-brand" id="spBrand"></p>
+          <h2 class="sp-name" id="spName"></h2>
+          <p class="sp-sub" id="spSub"></p>
+        </div>
+        <button type="button" class="close-round" id="spClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sp-body">
+        <div class="sp-media" id="spMedia"></div>
+        <div class="sp-price-row"><span class="sp-price" id="spPrice"></span><span class="sp-per" id="spPer"></span></div>
+        <p class="sp-label" id="spSizeLabel">Size</p>
+        <div class="sp-sizes" id="spSizes" role="radiogroup" aria-labelledby="spSizeLabel"></div>
+        <a class="sp-details" id="spDetails" href="#">View full details</a>
+      </div>
+      <div class="sp-foot">
+        <button type="button" class="btn btn-primary btn-block cart-checkout" id="spAdd">Add to cart</button>
+      </div>`;
+    document.body.appendChild(pane);
+    pane.querySelector("#spClose").addEventListener("click", () => closeSizePane());
+    pane.querySelector("#spSizes").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-opt]");
+      if (b) selectSize(Number(b.dataset.opt));
+    });
+    pane.querySelector("#spSizes").addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d || !paneProduct) return;
+      e.preventDefault();
+      const n = paneProduct.options.length;
+      selectSize((paneOpt + d + n) % n);
+      pane.querySelector(`[data-opt="${paneOpt}"]`).focus();
+    });
+    pane.querySelector("#spAdd").addEventListener("click", () => {
+      if (!paneProduct) return;
+      addToCart(paneProduct, paneOpt);
+      closeSizePane(false);
+      openCart();
+    });
+  }
+  function selectSize(i) {
+    paneOpt = i;
+    const o = paneProduct.options[i];
+    pane.querySelectorAll("#spSizes [data-opt]").forEach((b) => {
+      const on = Number(b.dataset.opt) === i;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    $("#spPrice").textContent = money(o.price);
+    const ml = mlOf(o.label);
+    $("#spPer").textContent = ml ? `${money(Math.round(o.price / ml))} / ml` : "";
+    $("#spSizeLabel").textContent = `Size: ${o.label}`;
+  }
+  function openSizePane(p, from) {
+    if (!pane) buildPane();
+    paneProduct = p;
+    paneReturn = from || null;
+    $("#spBrand").textContent = p.brand;
+    $("#spName").textContent = p.name;
+    $("#spSub").textContent = p.kind === "set" ? `${(p.items || []).length} perfumes` : CONC[p.concentration] || p.concentration || "";
+    $("#spMedia").innerHTML = p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.brand + " " + p.name)}">` : bottleSvg;
+    $("#spSizes").innerHTML = p.options
+      .map((o, i) => `<button type="button" role="radio" data-opt="${i}">${escapeHtml(o.label)}</button>`)
+      .join("");
+    $("#spDetails").href = productUrl(p);
+    selectSize(0);
+    pane.scrollTop = 0;
+    pane.querySelector(".sp-body").scrollTop = 0;
+    void pane.offsetWidth; // let the slide-in animate on first open
+    pane.classList.add("is-open");
+    pane.setAttribute("aria-hidden", "false");
+    overlay.hidden = false;
+    pane.querySelector("#spSizes .is-on").focus();
+  }
+  function closeSizePane(restoreFocus = true) {
+    if (!pane || !pane.classList.contains("is-open")) return;
+    pane.classList.remove("is-open");
+    pane.setAttribute("aria-hidden", "true");
+    overlay.hidden = true;
+    if (restoreFocus && paneReturn) paneReturn.focus();
+  }
+
   $("#cartOpen").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", closeCart);
   const closePanels = () => {
     closeCart();
+    closeSizePane();
     if (window.closeFilter) window.closeFilter();
   };
   overlay.addEventListener("click", closePanels);
