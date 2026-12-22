@@ -367,16 +367,23 @@
     hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; sync(); } });
     document.addEventListener("visibilitychange", () => { hovering = document.hidden; sync(); });
 
-    // Swipe (touch or mouse drag); vertical scrolling is left alone
-    let sx = 0, sy = 0, down = false;
-    hero.addEventListener("pointerdown", (e) => { down = true; sx = e.clientX; sy = e.clientY; });
-    hero.addEventListener("pointerup", (e) => {
-      if (!down) return;
-      down = false;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
-    });
-    hero.addEventListener("pointercancel", () => (down = false));
+    // Swipe sideways to change slides (finger, or mouse drag). No arrows; vertical scrolling is left alone.
+    let sx = 0, sy = 0, tracking = false, swiped = false;
+    const start = (x, y) => { tracking = true; swiped = false; sx = x; sy = y; };
+    const end = (x, y) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = x - sx, dy = y - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; go(dx < 0 ? 1 : -1); }
+    };
+    hero.addEventListener("touchstart", (e) => start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    hero.addEventListener("touchend", (e) => end(e.changedTouches[0].clientX, e.changedTouches[0].clientY));
+    hero.addEventListener("touchcancel", () => (tracking = false));
+    hero.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) start(e.clientX, e.clientY); });
+    hero.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") end(e.clientX, e.clientY); });
+    // a drag that changed the slide shouldn't also open the link it ended on
+    hero.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+    hero.addEventListener("dragstart", (e) => e.preventDefault());
     hero.addEventListener("keydown", (e) => {
       if (e.target.closest(".hs-dots") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         go(e.key === "ArrowRight" ? 1 : -1);
