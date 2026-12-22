@@ -29,6 +29,10 @@ Without a photo, the product shows a plain bottle outline.
 
 Add `labels: ["Bestseller"]`, `labels: ["New"]` or both, for example `labels: ["Limited Edition", "New"]`, to a product in `js/products.js`. Labels appear on the product photo. Every product labelled **Bestseller** also shows in the Bestsellers row at the top of the home page. The current labels are samples.
 
+### Adding to cart from a card
+
+The bag button on a product card opens a side pane with the photo, price (and price per ml), a button for each size, a link to the full page and **Add to cart**. Adding opens the cart. The sizes and prices come from each product's `options` in `js/products.js`.
+
 ### Messages bar at the top of the home page
 
 The dark bar above the header rotates up to 3 messages. Edit them in `announcements` in `js/config.js` (text, plus an optional link). `{freeDeliveryFrom}` in a message is replaced with the free-delivery amount. One message shows on its own, without arrows.
