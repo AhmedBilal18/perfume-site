@@ -87,7 +87,7 @@
   $("#pWa").addEventListener("click", () => {
     const o = p.options[opt];
     const inside = isSet ? `\n${p.items.map((i) => `  • ${i.name}${i.size ? ` (${i.size})` : ""}`).join("\n")}` : "";
-    const msg = `Hi ${S.name}, I'd like to order:\n${isSet ? "" : p.brand + " "}${p.name} (${o.label}) - ${money(o.price)}${inside}\n\nIs it available?`;
+    const msg = `Hi ${S.name}, I'd like to order:\n${isSet ? "" : p.brand + " "}${p.name} (${sizeText(o.label)}) - ${money(o.price)}${inside}\n\nIs it available?`;
     window.open(waLink(msg), "_blank", "noopener");
   });
 

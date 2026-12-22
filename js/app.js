@@ -1,5 +1,5 @@
 (function () {
-  // Size buttons: "5 ml decant" -> "5 ml", "100 ml bottle" -> "100 ml"; cart and orders keep the full label
+  // Sizes are shown without "decant"/"bottle": "5 ml decant" -> "5 ml", "100 ml bottle" -> "100 ml"
   const sizeText = (label) => String(label).replace(/\s+(decant|bottle)$/i, "");
   const S = window.STORE;
   const PRODUCTS = window.PRODUCTS || [];
@@ -257,12 +257,135 @@
     if (grid) renderGrid();
   }
 
-  // Hero photo (set in config.js)
-  const heroMedia = $("#heroMedia");
-  if (heroMedia && S.heroImage) {
-    heroMedia.innerHTML = `<img src="${escapeHtml(S.heroImage)}" alt="">`;
-    heroMedia.parentElement.classList.add("has-image");
-  }
+  // ---------- Home page sliding banner (slides set in config.js) ----------
+  (function heroSlider() {
+    const wrap = $("#heroSlides");
+    const slides = (S.heroSlides || []).filter((x) => x && x.title);
+    if (!wrap || !slides.length) return;
+    const hero = wrap.parentElement;
+    const DELAY = 6000;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const btn = (href, text, cls) =>
+      href && text ? `<a href="${escapeHtml(href)}" class="${cls}">${escapeHtml(text)}</a>` : "";
+
+    $("#heroStatic").remove();
+    hero.classList.add("is-slider");
+    hero.setAttribute("aria-roledescription", "carousel");
+    hero.setAttribute("aria-label", "Featured");
+    wrap.innerHTML = slides
+      .map((sl, i) => {
+        const tag = i === 0 ? "h1" : "h2";
+        const media = sl.image
+          ? sl.fit === "cover"
+            ? `<div class="hs-media hs-cover" aria-hidden="true"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
+            : `<div class="hs-media hs-bottle" aria-hidden="true"><span class="hs-spot"><img src="${escapeHtml(sl.image)}" alt="" ${i ? 'loading="lazy"' : ""}></span></div>`
+          : "";
+        return `
+        <div class="hs-slide${i === 0 ? " is-on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
+          ${media}
+          <div class="container hs-content">
+            ${sl.eyebrow ? `<p class="eyebrow">${escapeHtml(sl.eyebrow)}</p>` : ""}
+            <${tag} class="hs-title">${escapeHtml(sl.title)}</${tag}>
+            ${sl.text ? `<p class="hero-text">${escapeHtml(sl.text)}</p>` : ""}
+            <div class="hero-actions">${btn(sl.link, sl.linkText, "hs-link")}${btn(sl.link2, sl.linkText2, "hs-link hs-link-2")}</div>
+          </div>
+        </div>`;
+      })
+      .join("");
+    const els = [...wrap.children];
+    if (els.length < 2) return;
+
+    const nav = document.createElement("div");
+    nav.className = "container hs-nav";
+    nav.innerHTML = `
+      <div class="hs-dots">${els.map((_, i) => `<button type="button" class="hs-dot" aria-label="Show slide ${i + 1}"><span></span></button>`).join("")}</div>
+      <button type="button" class="hs-pause" aria-pressed="false" aria-label="Pause slides">
+        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      </button>`;
+    hero.appendChild(nav);
+    const dots = [...nav.querySelectorAll(".hs-dot")];
+    const pauseBtn = nav.querySelector(".hs-pause");
+
+    let cur = 0, paused = reduce.matches, hovering = false, timer = 0, busy = false;
+
+    function show(next, dir) {
+      if (next === cur || busy) return;
+      const a = els[cur], b = els[next];
+      if (reduce.matches) {
+        a.classList.remove("is-on");
+        b.classList.add("is-on");
+      } else {
+        busy = true;
+        b.style.transition = "none";
+        b.style.transform = `translateX(${dir * 100}%)`;
+        b.classList.add("is-on");
+        b.offsetWidth; // apply the start position before animating
+        b.style.transition = a.style.transition = "";
+        b.style.transform = "translateX(0)";
+        a.style.transform = `translateX(${-dir * 100}%)`;
+        setTimeout(() => {
+          a.classList.remove("is-on");
+          a.style.transform = "";
+          busy = false;
+        }, 900);
+      }
+      cur = next;
+      sync();
+    }
+    const go = (step) => show((cur + step + els.length) % els.length, step > 0 ? 1 : -1);
+
+    function sync() {
+      els.forEach((el, i) => {
+        const on = i === cur;
+        el.setAttribute("aria-hidden", String(!on));
+        el.inert = !on;
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle("is-on", i === cur);
+        d.setAttribute("aria-current", i === cur ? "true" : "false");
+        const span = d.firstElementChild; // restart the progress line
+        span.style.animation = "none";
+        span.offsetWidth;
+        span.style.animation = "";
+      });
+      clearTimeout(timer);
+      const run = !paused && !hovering;
+      hero.classList.toggle("is-paused", !run);
+      if (run) timer = setTimeout(() => go(1), DELAY);
+    }
+
+    dots.forEach((d, i) => d.addEventListener("click", () => show(i, i > cur ? 1 : -1)));
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.setAttribute("aria-label", paused ? "Play slides" : "Pause slides");
+      sync();
+    });
+    if (paused) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play slides"); }
+    hero.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; sync(); } });
+    hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; sync(); } });
+    document.addEventListener("visibilitychange", () => { hovering = document.hidden; sync(); });
+
+    // Swipe (touch or mouse drag); vertical scrolling is left alone
+    let sx = 0, sy = 0, down = false;
+    hero.addEventListener("pointerdown", (e) => { down = true; sx = e.clientX; sy = e.clientY; });
+    hero.addEventListener("pointerup", (e) => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+    hero.addEventListener("pointercancel", () => (down = false));
+    hero.addEventListener("keydown", (e) => {
+      if (e.target.closest(".hs-dots") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        go(e.key === "ArrowRight" ? 1 : -1);
+        dots[cur].focus();
+      }
+    });
+
+    sync();
+  })();
 
   if (grid) {
   $("#sort").addEventListener("change", (e) => {
@@ -379,7 +502,7 @@
               <div>
                 <p class="cart-item-name"><a href="${productUrl(p)}">${name}</a></p>
                 <p class="cart-item-meta">${escapeHtml(p.brand)}</p>
-                <p class="cart-item-meta">${escapeHtml(o.label)}</p>
+                <p class="cart-item-meta">${escapeHtml(sizeText(o.label))}</p>
               </div>
               <button class="remove-x" data-remove="${idx}" aria-label="Remove ${name}">${xIcon}</button>
             </div>

@@ -1,6 +1,6 @@
 (function () {
   const S = window.STORE;
-  const { money, waLink, escapeHtml, cart } = window.ARDY;
+  const { sizeText, money, waLink, escapeHtml, cart } = window.ARDY;
   const $ = (sel) => document.querySelector(sel);
   const form = $("#checkoutForm");
 
@@ -55,7 +55,7 @@
       <li class="co-item">
         <div class="co-item-info">
           <a href="product.html?id=${encodeURIComponent(it.p.id)}" class="co-item-name">${escapeHtml(it.p.name)}</a>
-          <span class="muted small">${escapeHtml(it.p.brand)} · ${escapeHtml(it.o.label)}</span>
+          <span class="muted small">${escapeHtml(it.p.brand)} · ${escapeHtml(sizeText(it.o.label))}</span>
           <div class="co-item-actions">
             <div class="qty">
               <button type="button" data-idx="${it.idx}" data-step="-1" aria-label="Decrease quantity">&minus;</button>
@@ -155,7 +155,7 @@
     const msg = [
       `New order ${ref}`,
       "",
-      ...items.map((it) => `- ${it.p.kind === "set" ? "" : it.p.brand + " "}${it.p.name} (${it.o.label}) x${it.qty} = ${money(it.total)}` +
+      ...items.map((it) => `- ${it.p.kind === "set" ? "" : it.p.brand + " "}${it.p.name} (${sizeText(it.o.label)}) x${it.qty} = ${money(it.total)}` +
         (it.p.kind === "set" ? (it.p.items || []).map((i) => `\n    • ${i.name}${i.size ? ` (${i.size})` : ""}`).join("") : "")),
       "",
       `Subtotal: ${money(sub)}`,

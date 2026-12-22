@@ -8,9 +8,46 @@ window.STORE = {
   whatsapp: "923038489393",
   whatsappDisplay: "+92 303 8489393",
   instagram: "scentwizards", // without the @
-  // Big photo at the top of the home page, e.g. "images/hero.jpg" (wide, at least 1600px).
-  // Leave "" to show a plain dark background.
-  heroImage: "",
+  // Sliding banner at the top of the home page. Slides change every 6 seconds and can be swiped.
+  //   image:    a photo in the images folder
+  //   fit:      "bottle" for a product photo on a white background (shown in a soft spotlight),
+  //             "cover" for a wide lifestyle photo that fills the whole banner (at least 1600px wide)
+  //   eyebrow:  small line above the title ("" for none)
+  //   title, text: the catchy lines
+  //   link, linkText: where the button goes and what it says
+  //   link2, linkText2: optional second button
+  // Leave the list empty ([]) to show the plain "Find your signature scent" banner instead.
+  heroSlides: [
+    {
+      image: "images/dior-sauvage.jpg", fit: "bottle",
+      eyebrow: "Authentic perfumes & decants",
+      title: "Find your signature scent",
+      text: "Original designer and niche fragrances, plus decants so you can wear a scent for a week before you commit to the bottle.",
+      link: "#shop", linkText: "Shop now",
+      link2: "shop.html?type=decant", linkText2: "Shop decants",
+    },
+    {
+      image: "images/creed-aventus.jpg", fit: "bottle",
+      eyebrow: "Creed Aventus",
+      title: "Bold from the first spray",
+      text: "The icon everyone asks about. Start with a 5 ml decant or go straight for the bottle.",
+      link: "product.html?id=creed-aventus", linkText: "Explore",
+    },
+    {
+      image: "images/chanel-bleu.jpg", fit: "bottle",
+      eyebrow: "Bleu de Chanel",
+      title: "Effortless, morning to night",
+      text: "One scent for the office, the dinner and everything in between.",
+      link: "product.html?id=chanel-bleu", linkText: "Explore",
+    },
+    {
+      image: "images/versace-eros.jpg", fit: "bottle",
+      eyebrow: "Versace Eros",
+      title: "Made for after dark",
+      text: "Sweet, loud and impossible to ignore.",
+      link: "product.html?id=versace-eros", linkText: "Explore",
+    },
+  ],
   // Delivery charges (in PKR). Orders of freeDeliveryFrom or more get free delivery.
   deliveryFee: 450,
   freeDeliveryFrom: 20000,

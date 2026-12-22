@@ -49,9 +49,14 @@ The dark bar above the header rotates up to 3 messages. Edit them in `announceme
 
 A set (for example a "Summer Set" of 4 × 10 ml) is an entry in `js/products.js` with `kind: "set"`, a `contains` list and one price. There is a sample, "Discovery Set for Him", at the end of the file to copy; the instructions are at the top of the file. A set's page lists the perfumes inside, and orders list them too. Give a set a `gender` only if it should also appear under For Him, For Her or Unisex.
 
-### Adding the big photo at the top of the home page
+### The sliding banner at the top of the home page
 
-Upload a wide photo (at least 1600 px wide) to `images/`, for example `images/hero.jpg`, then set `heroImage: "images/hero.jpg"` in `js/config.js`. Without one, the top of the page shows a plain dark background.
+The top of the home page is a sliding banner. Edit the slides in `heroSlides` in `js/config.js`: each has a photo, a small line, a title, a sentence and a button (an optional second button too). Slides change every 6 seconds, can be swiped, and pause on hover or with the pause button.
+
+- `fit: "bottle"` is for a product photo on a white background: it is shown in a soft spotlight.
+- `fit: "cover"` is for a wide lifestyle photo (at least 1600 px wide) that fills the whole banner.
+
+An empty list (`heroSlides: []`) shows the plain "Find your signature scent" banner.
 
 ### Shop filters
 
