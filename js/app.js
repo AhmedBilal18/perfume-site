@@ -309,7 +309,7 @@
     const dots = [...nav.querySelectorAll(".hs-dot")];
     const pauseBtn = nav.querySelector(".hs-pause");
 
-    let cur = 0, paused = reduce.matches, hovering = false, timer = 0, busy = false;
+    let cur = 0, paused = reduce.matches, hidden = false, timer = 0, busy = false; // keeps changing under the cursor; only the pause button (or a hidden tab) stops it
 
     function show(next, dir) {
       if (next === cur || busy) return;
@@ -350,7 +350,7 @@
         span.style.animation = "";
       });
       clearTimeout(timer);
-      const run = !paused && !hovering;
+      const run = !paused && !hidden;
       hero.classList.toggle("is-paused", !run);
       if (run) timer = setTimeout(() => go(1), DELAY);
     }
@@ -363,9 +363,7 @@
       sync();
     });
     if (paused) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play slides"); }
-    hero.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; sync(); } });
-    hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; sync(); } });
-    document.addEventListener("visibilitychange", () => { hovering = document.hidden; sync(); });
+    document.addEventListener("visibilitychange", () => { hidden = document.hidden; sync(); });
 
     // Swipe sideways to change slides (finger, or mouse drag). No arrows; vertical scrolling is left alone.
     let sx = 0, sy = 0, tracking = false, swiped = false;
