@@ -736,7 +736,7 @@ html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h)
     linear-gradient(to right, rgba(20, 16, 12, .45) 0%, rgba(20, 16, 12, 0) 65%),
     linear-gradient(to top, rgba(20, 16, 12, .7) 0%, rgba(20, 16, 12, .25) 60%, rgba(20, 16, 12, .15) 100%);
 }
-.hs-content { position: relative; padding: 4rem 0 6rem; }
+.hs-content { position: relative; padding: 4rem 0 4.5rem; }
 .hs-title { color: #fff; max-width: 13ch; margin: 0 0 1rem; font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 500; line-height: 1.05; }
 .hs-content .hero-text { max-width: 28rem; }
 .hs-link {
@@ -745,19 +745,6 @@ html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h)
 }
 .hs-link:hover { color: #ecdcbf; }
 .hs-link-2 { color: rgba(255, 255, 255, .8); }
-.hs-nav { position: absolute; left: 0; right: 0; bottom: 1.75rem; display: flex; align-items: center; gap: 1rem; z-index: 2; }
-.hs-dots { display: flex; gap: .5rem; }
-.hs-dot { background: none; border: 0; padding: .6rem 0; cursor: pointer; }
-.hs-dot span { display: block; width: 36px; height: 2px; background: rgba(255, 255, 255, .35); position: relative; overflow: hidden; }
-.hs-dot span::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
-.hs-dot.is-on span::after { animation: hsfill 6s linear forwards; }
-.hero.is-paused .hs-dot.is-on span::after { animation: none; transform: scaleX(1); }
-@keyframes hsfill { to { transform: scaleX(1); } }
-.hs-pause { background: none; border: 0; color: rgba(255, 255, 255, .8); padding: .4rem; cursor: pointer; display: grid; place-items: center; }
-.hs-pause:hover { color: #fff; }
-.hs-pause .i-play, .hs-pause[aria-pressed="true"] .i-pause { display: none; }
-.hs-pause[aria-pressed="true"] .i-play { display: block; }
-.hs-dot:focus-visible, .hs-pause:focus-visible, .hs-link:focus-visible { outline: 2px solid #ecdcbf; outline-offset: 3px; }
 .hero.is-slider .hero-mist { z-index: 1; }
 .hero.is-slider .hs-content { z-index: 2; }
 @media (max-width: 900px) {
@@ -773,8 +760,7 @@ html:has(.announce:not([hidden])) { scroll-padding-top: calc(72px + var(--ann-h)
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
-  .hs-content { padding: 1.25rem 0 4.5rem; }
+  .hs-content { padding: 1.25rem 0 3rem; }
   .hs-title { font-size: clamp(2rem, 9vw, 2.8rem); }
   .hs-content .hero-text { font-size: .95rem; margin-bottom: 1.25rem; }
-  .hs-nav { bottom: 1.1rem; }
 }

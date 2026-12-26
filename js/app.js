@@ -297,19 +297,8 @@
     const els = [...wrap.children];
     if (els.length < 2) return;
 
-    const nav = document.createElement("div");
-    nav.className = "container hs-nav";
-    nav.innerHTML = `
-      <div class="hs-dots">${els.map((_, i) => `<button type="button" class="hs-dot" aria-label="Show slide ${i + 1}"><span></span></button>`).join("")}</div>
-      <button type="button" class="hs-pause" aria-pressed="false" aria-label="Pause slides">
-        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-      </button>`;
-    hero.appendChild(nav);
-    const dots = [...nav.querySelectorAll(".hs-dot")];
-    const pauseBtn = nav.querySelector(".hs-pause");
-
-    let cur = 0, paused = reduce.matches, hidden = false, timer = 0, busy = false; // keeps changing under the cursor; only the pause button (or a hidden tab) stops it
+    let cur = 0, timer = 0, busy = false;
+    // keeps changing (also under the cursor); waits while the tab is hidden; no auto-change for visitors who ask for reduced motion
 
     function show(next, dir) {
       if (next === cur || busy) return;
@@ -341,29 +330,11 @@
         el.setAttribute("aria-hidden", String(!on));
         el.inert = !on;
       });
-      dots.forEach((d, i) => {
-        d.classList.toggle("is-on", i === cur);
-        d.setAttribute("aria-current", i === cur ? "true" : "false");
-        const span = d.firstElementChild; // restart the progress line
-        span.style.animation = "none";
-        span.offsetWidth;
-        span.style.animation = "";
-      });
       clearTimeout(timer);
-      const run = !paused && !hidden;
-      hero.classList.toggle("is-paused", !run);
-      if (run) timer = setTimeout(() => go(1), DELAY);
+      if (!reduce.matches && !document.hidden) timer = setTimeout(() => go(1), DELAY);
     }
 
-    dots.forEach((d, i) => d.addEventListener("click", () => show(i, i > cur ? 1 : -1)));
-    pauseBtn.addEventListener("click", () => {
-      paused = !paused;
-      pauseBtn.setAttribute("aria-pressed", String(paused));
-      pauseBtn.setAttribute("aria-label", paused ? "Play slides" : "Pause slides");
-      sync();
-    });
-    if (paused) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play slides"); }
-    document.addEventListener("visibilitychange", () => { hidden = document.hidden; sync(); });
+    document.addEventListener("visibilitychange", sync);
 
     // Swipe sideways to change slides (finger, or mouse drag). No arrows; vertical scrolling is left alone.
     let sx = 0, sy = 0, tracking = false, swiped = false;
@@ -382,11 +353,11 @@
     // a drag that changed the slide shouldn't also open the link it ended on
     hero.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
     hero.addEventListener("dragstart", (e) => e.preventDefault());
+    // keyboard: left/right arrows while a banner link has focus
     hero.addEventListener("keydown", (e) => {
-      if (e.target.closest(".hs-dots") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-        go(e.key === "ArrowRight" ? 1 : -1);
-        dots[cur].focus();
-      }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      go(e.key === "ArrowRight" ? 1 : -1);
+      setTimeout(() => els[cur].querySelector("a")?.focus(), 0);
     });
 
     sync();
